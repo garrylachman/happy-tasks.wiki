@@ -1,8 +1,8 @@
 # Software Requirements Specification
 ## For  Happy Tasks
-Version 1.0 approved
-Prepared by [Garry Lachman](https://github.com/garrylachman)
-15/08/2019
+* Version 1.0 approved
+* Prepared by [Garry Lachman](https://github.com/garrylachman)
+* 15/08/2019
 
 Table of Contents
 =================
