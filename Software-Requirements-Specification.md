@@ -11,6 +11,7 @@ Table of Contents
 ### 1.1 Purpose 
 "Happy Tasks" is an easy Python Framework for building tasks based batch processes. A network of pipelines, triggers, dependencies, workflow management, reporting & scheduling.
 Designed to operate on a backend server that performs batch jobs like ETA, Aggregation and any other backend task.
+
 ### 1.2 Product Scope
 The primary goal is to provide an easy framework to build, run & schedule backend tasks. Each task divided into small jobs, each job responsible to its own scope only. Each job can trigger other jobs and pipe the result to the next one. The workflow must be monitored in each step of the workflow. A User Interface client will show the tasks, the running tasks, the pipelines and alert in case of failure.
 
@@ -20,9 +21,17 @@ TBD
 
 ## Overall Description
 ### 2.1 Product Perspective
-![UML1](https://raw.githubusercontent.com/garrylachman/happy-tasks/master/Untitled%20Diagram.png)
+![Product Perspective UML](https://raw.githubusercontent.com/garrylachman/happy-tasks/wiki-files/srs/images/Product_Perspective.png)
 
 ### 2.2 Product Functions
+- **Daemon** - runs as service and responsible for runs the tasks by their schedule, triggers or dependencies.
+- **Base Task** - an abstract task that contains similar functionality for all tasks like input, output, execution, dependencies & triggers.
+- **Basic Tasks** - Basic and common tasks that extend the Base Task. The basic tasks can be extended by the user later. ex: 
+  - **File System Task** (watchdog, import, export).
+  - **Http Task** (API requests, scraping, reporting).
+  - **DB Task** (will be extended as new tasks for each database server, will contain library like SQLAlchemy)
+  - **Parser Task** (will be extended as new tasks for different files types like LOG, CSV, TXT...)
+  - **MapFilterReduce Task** (map, filter, and reduce. can be used separately or all three combinations)
 Summarize the major functions the product must perform or must let the user perform. Details will be provided in Section 3, so only a high level summary (such as a bullet list) is needed here. Organize the functions to make them understandable to any reader of the SRS. A picture of the major groups of related requirements and how they relate, such as a top level data flow diagram or object class diagram, is often effective.
 ### 2.3 User Classes and Characteristics
 Identify the various user classes that you anticipate will use this product. User classes may be differentiated based on frequency of use, subset of product functions used, technical expertise, security or privilege levels, educational level, or experience. Describe the pertinent characteristics of each user class. Certain requirements may pertain only to certain user classes. Distinguish the most important user classes for this product from those who are less important to satisfy.
