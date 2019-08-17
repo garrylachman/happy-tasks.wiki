@@ -32,6 +32,10 @@ TBD
   - **DB Task** (will be extended as new tasks for each database server, will contain library like SQLAlchemy)
   - **Parser Task** (will be extended as new tasks for different files types like LOG, CSV, TXT...)
   - **MapFilterReduce Task** (map, filter, and reduce. can be used separately or all three combinations)
+- **Flow** - The flow is a collection of connected tasks together creating a complete task.
+- **Dashboard** - Web-based dashboard, view, edit, add & remove flows, watch logs & alerts.
+- **API** - HTTP API used by the dashboard or/and by the user by 3rd party software.
+
 Summarize the major functions the product must perform or must let the user perform. Details will be provided in Section 3, so only a high level summary (such as a bullet list) is needed here. Organize the functions to make them understandable to any reader of the SRS. A picture of the major groups of related requirements and how they relate, such as a top level data flow diagram or object class diagram, is often effective.
 ### 2.3 User Classes and Characteristics
 Identify the various user classes that you anticipate will use this product. User classes may be differentiated based on frequency of use, subset of product functions used, technical expertise, security or privilege levels, educational level, or experience. Describe the pertinent characteristics of each user class. Certain requirements may pertain only to certain user classes. Distinguish the most important user classes for this product from those who are less important to satisfy.
