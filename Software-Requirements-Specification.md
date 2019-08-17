@@ -35,6 +35,7 @@ TBD
 - **Flow** - The flow is a collection of connected tasks together creating a complete task.
 - **Dashboard** - Web-based dashboard, view, edit, add & remove flows, watch logs & alerts.
 - **API** - HTTP API used by the dashboard or/and by the user by 3rd party software.
+![Flow](https://raw.githubusercontent.com/garrylachman/happy-tasks/wiki-files/srs/images/Happy-Tasker-SRS-Flow1.png)
 
 Summarize the major functions the product must perform or must let the user perform. Details will be provided in Section 3, so only a high level summary (such as a bullet list) is needed here. Organize the functions to make them understandable to any reader of the SRS. A picture of the major groups of related requirements and how they relate, such as a top level data flow diagram or object class diagram, is often effective.
 ### 2.3 User Classes and Characteristics
