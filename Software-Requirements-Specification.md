@@ -41,7 +41,7 @@ TBD
 ![Executer Flow](https://raw.githubusercontent.com/garrylachman/happy-tasks/wiki-files/srs/images/Deamon-Executer-flow.png)
 ### 2.3 User Classes and Characteristics
 | User | Description |
-|---|---|
+|:---|:---|
 | Developer | The developer has to build the tasks and the flow sequence. Python knowledge is required. |
 | DevOps / IT | The server can be installed by the DevOps/IT team or by the developer. |
 | Admin | Admin has the rights to access the dashboard, perform maintenance tasks from the dashboard and modify parameters. | 
