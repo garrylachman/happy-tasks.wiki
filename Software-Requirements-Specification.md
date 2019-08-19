@@ -94,12 +94,13 @@ The tasks can interact with different external interfaces like HTTP Calls, Datab
 ## 4 System Features
 
 ### 4.1 Base Task
-The abstraction class for a task, contains the base needed implementation for the task to run. Any class must have to extend this class.
+The abstraction class for a task contains the base needed implementation for the task to run. Any class must have to extend this class.
 #### 4.1.1   Description and Priority
 ##### Properties
-| Property | Required | Description |
-|:---------|:---------|:------------|
-| name     | :heavy_check_mark: | Task friendly name |
+| Property | Type | Required | Description |
+|:---------|:---------|:---------:|:------------|
+| name | string | :heavy_check_mark: | Task friendly name |
+| status | enum | :heavy_check_mark: | **Progress status**<ul><li>NOT_STARTED</li><li>RUNNING</li><li>IDLE</li><li>COMPLETED</li></ul> |
 
 
 ##### Methods
