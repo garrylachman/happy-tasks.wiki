@@ -91,4 +91,23 @@ The API and the dashboard communicate using the HTTP protocol. The port & the bi
 ###### Tasks
 The tasks can interact with different external interfaces like HTTP Calls, Database servers, Network FS or E-Mail. A custom task can implement any protocol that allowed in the server's firewall.
 
-Describe the requirements associated with any communications functions required by this product, including e-mail, web browser, network server communications protocols, electronic forms, and so on. Define any pertinent message formatting. Identify any communication standards that will be used, such as FTP or HTTP. Specify any communication security or encryption issues, data transfer rates, and synchronization mechanisms.
+## 4 System Features
+
+### 4.1 Base Task
+The abstraction class for a task, contains the base needed implementation for the task to run. Any class must have to extend this class.
+#### 4.1.1   Description and Priority
+##### Properties
+| Property | Required | Description |
+|:---------|:---------|:------------|
+| name     | :heavy_check_mark: | Task friendly name |
+
+
+##### Methods
+* X
+#### 4.1.2   Stimulus/Response Sequences
+List the sequences of user actions and system responses that stimulate the behavior defined for this feature. These will correspond to the dialog elements associated with use cases.
+#### 4.1.3   Functional Requirements
+Itemize the detailed functional requirements associated with this feature. These are the software capabilities that must be present in order for the user to carry out the services provided by the feature, or to execute the use case. Include how the product should respond to anticipated error conditions or invalid inputs. Requirements should be concise, complete, unambiguous, verifiable, and necessary. Use “TBD” as a placeholder to indicate when necessary information is not yet available.
+ 
+Each requirement should be uniquely identified with a sequence number or a meaningful tag of some kind.
+
