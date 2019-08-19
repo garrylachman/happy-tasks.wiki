@@ -53,15 +53,16 @@ The tasks must be developed by the program needs, We provide only task abstracti
 Guidelines, documentation & examples will be delivered along with the software.
 ### 2.7 Assumptions and Dependencies
 * Python 3.4+
-## External Interface Requirements
+* Pip
 
+## External Interface Requirements
 ### 3.1 User Interfaces
 Describe the logical characteristics of each interface between the software product and the users. This may include sample screen images, any GUI standards or product family style guides that are to be followed, screen layout constraints, standard buttons and functions (e.g., help) that will appear on every screen, keyboard shortcuts, error message display standards, and so on. Define the software components for which a user interface is needed. Details of the user interface design should be documented in a separate user interface specification.
 ### 3.2 Hardware Interfaces
 Hardware can be used by developer implementation in a custom task.
 ### 3.3 Software Interfaces
 * Python 3.4+
-* SQLAlchemy - a Database layer. [Link](https://www.sqlalchemy.org/)
+* [SQLAlchemy](https://www.sqlalchemy.org/) - a Database layer.
   * MySQL Client - [mysqlclient](https://pypi.org/project/mysqlclient/)
   * SQLite Client - [pysqlite](https://pypi.org/project/pysqlite/)
   * Oracle Client - [cx-Oracle](https://pypi.org/project/cx-Oracle/)
@@ -69,6 +70,8 @@ Hardware can be used by developer implementation in a custom task.
   * Microsoft SQL Client - [pyodbc](https://pypi.org/project/pyodbc/)
   * Firebird Client - [fdb](https://pypi.org/project/fdb/)
   * Sybase Client - [python-sybase](https://pypi.org/project/python-sybase/)
+  * EXASOL Client - [sqlalchemy-exasol](https://pypi.org/project/sqlalchemy-exasol/)
+* [schedule](https://pypi.org/project/schedule/) - Python job scheduling.
 
 Describe the connections between this product and other specific software components (name and version), including databases, operating systems, tools, libraries, and integrated commercial components. Identify the data items or messages coming into the system and going out and describe the purpose of each. Describe the services needed and the nature of communications. Refer to documents that describe detailed application programming interface protocols. Identify data that will be shared across software components. If the data sharing mechanism must be implemented in a specific way (for example, use of a global data area in a multitasking operating system), specify this as an implementation constraint.
 ### 3.4 Communications Interfaces
