@@ -100,8 +100,17 @@ The abstraction class for a task contains the base needed implementation for the
 | Property | Type | Required | Description |
 |:---------|:---------|:---------:|:------------|
 | name | string | :heavy_check_mark: | Task friendly name |
-| status | enum | :heavy_check_mark: | **Progress status**<ul><li>NOT_STARTED</li><li>RUNNING</li><li>IDLE</li><li>COMPLETED</li></ul> |
+| status | enum | :heavy_check_mark: | **Progress status**<ul><li>`NOT_STARTED`</li><li>`RUNNING`</li><li>`IDLE`</li><li>`COMPLETED`</li></ul> |
 
+##### Lifecycle Hooks
+| Hook | Return | Purpose |
+|:-----|:-------|:--------|
+| init() | void | Task initialize, runs before input data is assigned |
+| input(data) | data | Data input assign, by default the data is assigned to self.data, in this hook, the data can be modified. the modified data has to return back |
+| validate() | boolean | Validate the input data and return True if the input data validated or False if not |
+| execute() | void | Data execution hook. Here the task logic is done |
+| output() | data | The hook is run after execution is done and the `status` changed to `COMPLETED` |
+| idle() | void | The Hook is run when `status` changed to `IDLE` |
 
 ##### Methods
 * X
