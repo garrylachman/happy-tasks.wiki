@@ -61,6 +61,7 @@ Describe the logical characteristics of each interface between the software prod
 ### 3.2 Hardware Interfaces
 Hardware can be used by developer implementation in a custom task.
 ### 3.3 Software Interfaces
+##### Libraries
 * Python 3.4+
 * [SQLAlchemy](https://www.sqlalchemy.org/) - a Database layer.
   * MySQL Client - [mysqlclient](https://pypi.org/project/mysqlclient/)
@@ -76,6 +77,12 @@ Hardware can be used by developer implementation in a custom task.
 * [fullqualname](https://pypi.org/project/fullqualname/) - The fully qualified name of an object in Python is the full dotted “path” to its definition
 * [object_by_name](https://pypi.org/project/object_by_name/) - Get an object by name or dotted path, import if it necessary
 
-Describe the connections between this product and other specific software components (name and version), including databases, operating systems, tools, libraries, and integrated commercial components. Identify the data items or messages coming into the system and going out and describe the purpose of each. Describe the services needed and the nature of communications. Refer to documents that describe detailed application programming interface protocols. Identify data that will be shared across software components. If the data sharing mechanism must be implemented in a specific way (for example, use of a global data area in a multitasking operating system), specify this as an implementation constraint.
+###### Multiprocess
+The daemon operates in own process and the executor runs on multiple processes. The communication between the processes works on IPC (Inter-Process Communication) based on TCP/IP. The daemon listens on a specific port and the works connect to daemon port and listen for incoming jobs.
+Working in TCP/IP mode opens the opportunity to run the job across multiple servers.
+
+###### Tasks
+Each task exposes methods and properties, please read more in tasks feature.
+
 ### 3.4 Communications Interfaces
 Describe the requirements associated with any communications functions required by this product, including e-mail, web browser, network server communications protocols, electronic forms, and so on. Define any pertinent message formatting. Identify any communication standards that will be used, such as FTP or HTTP. Specify any communication security or encryption issues, data transfer rates, and synchronization mechanisms.
