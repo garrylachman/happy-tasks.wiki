@@ -85,4 +85,10 @@ Working in TCP/IP mode opens the opportunity to run the job across multiple serv
 Each task exposes methods and properties, please read more in tasks feature.
 
 ### 3.4 Communications Interfaces
+###### API / Dashboard
+The API and the dashboard communicate using the HTTP protocol. The port & the bind-address can be select using a configuration file. For local machine - loop-back can be selected, for the local network - private network address or 0.0.0.0 for the wide world. More restrictions can be applied using servers Firewall like [iptables](https://linux.die.net/man/8/iptables).
+
+###### Tasks
+The tasks can interact with different external interfaces like HTTP Calls, Database servers, Network FS or E-Mail. A custom task can implement any protocol that allowed in the server's firewall.
+
 Describe the requirements associated with any communications functions required by this product, including e-mail, web browser, network server communications protocols, electronic forms, and so on. Define any pertinent message formatting. Identify any communication standards that will be used, such as FTP or HTTP. Specify any communication security or encryption issues, data transfer rates, and synchronization mechanisms.
