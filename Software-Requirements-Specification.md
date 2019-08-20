@@ -91,12 +91,13 @@ The API and the dashboard communicate using the HTTP protocol. The port & the bi
 ###### Tasks
 The tasks can interact with different external interfaces like HTTP Calls, Database servers, Network FS or E-Mail. A custom task can implement any protocol that allowed in the server's firewall.
 
-## 4 System Features
+## System Features
 
 ### 4.1 Base Task
+
+#### 4.1.1 Description
 The abstraction class for a task contains the base needed implementation for the task to run. Any class must have to extend this class.
-#### 4.1.1   Description and Priority
-##### Properties
+##### 4.1.1.1 Properties
 | Property | Type | Required | Description |
 |:---------|:---------|:---------:|:------------|
 | name | string | :heavy_check_mark: | Task friendly name |
@@ -104,7 +105,7 @@ The abstraction class for a task contains the base needed implementation for the
 | error | Exception | | In case of error, the exception is assigned to this property |
 | config | ITaskConfig | Task configuration from flow's task config |
 
-##### Lifecycle Hooks
+##### 4.1.1.2 Lifecycle Hooks
 | Hook | Return | Purpose |
 |:-----|:-------|:--------|
 | initHook() | void | Task initialize, runs before input data is assigned |
@@ -115,7 +116,7 @@ The abstraction class for a task contains the base needed implementation for the
 | outputHook() | ITaskOutput | The hook is run after execution is done and the `status` changed to `COMPLETED` |
 | idleHook() | void | The Hook is run when `status` changed to `IDLE` |
 
-##### Methods
+##### 4.1.1.3 Methods
 | Method | Purpose |
 |:-------|:--------|
 | complete() | `status` changed to `COMPLETED` |
