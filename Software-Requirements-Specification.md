@@ -100,20 +100,27 @@ The abstraction class for a task contains the base needed implementation for the
 | Property | Type | Required | Description |
 |:---------|:---------|:---------:|:------------|
 | name | string | :heavy_check_mark: | Task friendly name |
-| status | enum | :heavy_check_mark: | **Progress status**<ul><li>`NOT_STARTED`</li><li>`RUNNING`</li><li>`IDLE`</li><li>`COMPLETED`</li></ul> |
+| status | enum | :heavy_check_mark: | **Progress status**<ul><li>`NOT_STARTED`</li><li>`RUNNING`</li><li>`IDLE`</li><li>`COMPLETED`</li><li>`ERROR`</li></ul> |
+| error | Exception | | In case of error, the exception is assigned to this property |
+| config | ITaskConfig | Task configuration from flow's task config |
 
 ##### Lifecycle Hooks
 | Hook | Return | Purpose |
 |:-----|:-------|:--------|
-| init() | void | Task initialize, runs before input data is assigned |
-| input(data) | data | Data input assign, by default the data is assigned to self.data, in this hook, the data can be modified. the modified data has to return back |
-| validate() | boolean | Validate the input data and return True if the input data validated or False if not |
-| execute() | void | Data execution hook. Here the task logic is done |
-| output() | data | The hook is run after execution is done and the `status` changed to `COMPLETED` |
-| idle() | void | The Hook is run when `status` changed to `IDLE` |
+| initHook() | void | Task initialize, runs before input data is assigned |
+| configHook(ITaskConfig) | ITaskConfig | Task configuration assignment, by default the config is assigned to self.config, in this hook, the config can be modified. the modified config has to return back |
+| inputHook(ITaskInput) | data | Data input assign, by default the data is assigned to self.data, in this hook, the data can be modified. the modified data has to return back |
+| validateHook() | boolean | Validate the input data and return True if the input data validated or False if not |
+| executeHook() | void | Data execution hook. Here the task logic is done |
+| outputHook() | ITaskOutput | The hook is run after execution is done and the `status` changed to `COMPLETED` |
+| idleHook() | void | The Hook is run when `status` changed to `IDLE` |
 
 ##### Methods
-* X
+| Method | Purpose |
+|:-------|:--------|
+| complete() | `status` changed to `COMPLETED` |
+| error(e) | In case of exception call this method with the Exception object, `status` changed to `ERROR` |
+
 #### 4.1.2   Stimulus/Response Sequences
 List the sequences of user actions and system responses that stimulate the behavior defined for this feature. These will correspond to the dialog elements associated with use cases.
 #### 4.1.3   Functional Requirements
