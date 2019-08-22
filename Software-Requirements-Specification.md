@@ -104,13 +104,15 @@ The abstraction class for a task contains the base needed implementation for the
 | status | enum | :heavy_check_mark: | **Progress status**<ul><li>`NOT_STARTED`</li><li>`RUNNING`</li><li>`IDLE`</li><li>`COMPLETED`</li><li>`ERROR`</li></ul> |
 | error | Exception | | In case of error, the exception is assigned to this property |
 | config | ITaskConfig | Task configuration from flow's task config |
+| in_data | ITaskInput | Task input data |
+| out_data | ITaskOutput | Task output data |
 
 ##### 4.1.1.2 Lifecycle Hooks
 | Hook | Return | Purpose |
 |:-----|:-------|:--------|
 | initHook() | void | Task initialize, runs before input data is assigned |
-| configHook(ITaskConfig) | ITaskConfig | Task configuration assignment, by default the config is assigned to self.config, in this hook, the config can be modified. the modified config has to return back |
-| inputHook(ITaskInput) | data | Data input assign, by default the data is assigned to self.data, in this hook, the data can be modified. the modified data has to return back |
+| configHook(ITaskConfig) | ITaskConfig | Task configuration assignment, by default the config is assigned to self.config, in this hook, the config can be modified. the modified config has to call parent method (`super().configHook(ITaskConfig)`) |
+| inputHook(ITaskInput) | data | Data input assign, by default the data is assigned to self.data, in this hook, the data can be modified. the modified data has to call parent method (`super().inputHook(ITaskInput)`) |
 | validateHook() | boolean | Validate the input data and return True if the input data validated or False if not |
 | executeHook() | void | Data execution hook. Here the task logic is done |
 | outputHook() | ITaskOutput | The hook is run after execution is done and the `status` changed to `COMPLETED` |
@@ -123,6 +125,16 @@ The abstraction class for a task contains the base needed implementation for the
 | error(e) | In case of exception call this method with the Exception object, `status` changed to `ERROR` |
 
 #### 4.1.2   Stimulus/Response Sequences
+| Stimulus | Response |
+|:---------|:---------|
+| Task object created | initHook is called |
+| Task configuration is assigned | configHook is called with the task configuration as param. if this hook is implemented the configuration can be changed inside the hook function and the modified version has to be passed to parent function (`super().configHook(ITaskConfig)`). The configuration can be accessed using `self.config` property  |
+| Task input data is assigned | inputHook is called with the task input data as param. if this hook is implemented the data can be changed inside the hook function and the modified version has to be passed to parent function (`super().inputHook(ITaskInput)`). The data can be accessed using `self.in_data` property |
+| Validate task input | validateHook is called in order to validate if the input data are valid, in case of invalid data `error(e)` method will be called. |
+| Execution | executeHook is called in order to start the task execution. At the end the task must call `complete()` or `error(e)` methods.  |
+| Task execution complete - successfully | The task output has to be assigned to `self.out_data` property and `self.complete()` method has to be called |
+| Task execution complete - failed | In case the task cannot be completed or something goes wrong, the method `self.error(e)` has to be called. The first param must be the Exception |
+
 List the sequences of user actions and system responses that stimulate the behavior defined for this feature. These will correspond to the dialog elements associated with use cases.
 #### 4.1.3   Functional Requirements
 Itemize the detailed functional requirements associated with this feature. These are the software capabilities that must be present in order for the user to carry out the services provided by the feature, or to execute the use case. Include how the product should respond to anticipated error conditions or invalid inputs. Requirements should be concise, complete, unambiguous, verifiable, and necessary. Use “TBD” as a placeholder to indicate when necessary information is not yet available.
