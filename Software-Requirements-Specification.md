@@ -102,9 +102,9 @@ The task implements the logic and the execution of the task. Each task has to ex
 
 The task recive an input data from the flow or other tasks. The task can be depened on multiple task that need to complete. A good example if 2 log readers that pass the data to aggregations task that combine the data.
 
-Task: **readUserUseageInServiceATask** - on complete run: `calculateUserUseage`
-Task: **readUserUseageInServiceBTask**- on complete run: `calculateUserUseage`
-Task: **calculateUserUseage** - depends on `readUserUseageInServiceATask` and `readUserUseageInServiceBTask`
+* Task: **readUserUseageInServiceATask** - on complete run: `calculateUserUseage`
+* Task: **readUserUseageInServiceBTask**- on complete run: `calculateUserUseage`
+* Task: **calculateUserUseage** - depends on `readUserUseageInServiceATask` and `readUserUseageInServiceBTask`
 
 The Flow is in change to manage the dependecices between the tasks. The task works in sandbox, its recive input and return output.
 
