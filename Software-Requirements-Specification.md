@@ -1,12 +1,13 @@
+
 # Software Requirements Specification
-## For  Happy Tasks
+### For Happy Tasks
 * Version 1.0 approved
 * Prepared by [Garry Lachman](https://github.com/garrylachman)
 * 15/08/2019
 
 Table of Contents
 =================
-
+ 
 ## 1. Introduction
 ### 1.1 Purpose 
 "Happy Tasks" is an easy Python Framework for building tasks based batch processes. A network of pipelines, triggers, dependencies, workflow management, reporting & scheduling.
@@ -94,19 +95,78 @@ The tasks can interact with different external interfaces like HTTP Calls, Datab
 
 ## System Features
 
-### 4.1 Base Task
+### 4.1 Task
 > ID: <a id='FEATURE-1'>FEATURE-1</a>
 #### 4.1.1 Description
-The abstraction class for a task contains the base needed implementation for the task to run. Any class must have to extend this class.
-##### 4.1.1.1 Properties
-| Property | Type | Required | Description |
-|:---------|:---------|:---------:|:------------|
-| name | string | :heavy_check_mark: | Task friendly name |
-| status | enum | :heavy_check_mark: | **Progress status**<ul><li>`NOT_STARTED`</li><li>`RUNNING`</li><li>`IDLE`</li><li>`COMPLETED`</li><li>`ERROR`</li></ul> |
-| error | Exception | | In case of error, the exception is assigned to this property |
-| config | ITaskConfig | Task configuration from flow's task config |
-| in_data | ITaskInput | Task input data |
-| out_data | ITaskOutput | Task output data |
+The task implements the logic and the execution of the task. Each task has to execute the minimal as can logic and move the output data to the next task.  The idea behind seperating the logic to many task is the ability to catch errors, bugs & optimize performace. When we mix many components to one task we lose the ability to monitor the process by details.
+
+The task recive an input data from the flow or other tasks. The task can be depened on multiple task that need to complete. A good example if 2 log readers that pass the data to aggregations task that combine the data.
+
+Task: **readUserUseageInServiceATask** - on complete run: `calculateUserUseage`
+Task: **readUserUseageInServiceBTask**- on complete run: `calculateUserUseage`
+Task: **calculateUserUseage** - depends on `readUserUseageInServiceATask` and `readUserUseageInServiceBTask`
+
+The Flow is in change to manage the dependecices between the tasks. The task works in sandbox, its recive input and return output.
+
+##### 4.1.1.1 Inputs
+| Name | Description |
+|:---------|:---------|
+| name | Task friendly name |
+| config | The task configurations. The config can be generated from flow config or by caller task |
+| flow | The `Flow` details that contains: session_id, timestamp, caller_task |
+| in_data | Array of input data. in some senerius the task can be depend on 1 or more other tasks,  in case of multiple task, the input data assigned as array. each element must contains the data itself and a source property.
+
+##### 4.1.1.1 Progress status
+The task must be in one of the following progress status. The status is declared by the task depends on the progress.
+* `NOT_STARTED` - The task not started yet
+* `RUNNING` - The task is executing the logic
+* `COMPLETED` - The task complete the execution
+* `ERROR` - The task is failure to validate the input data or the execution failure.
+
+##### 4.1.1.2 Lifecycle 
+The task has lifecycle, like any other creature. Its burn, its learn, its work, its die.
+| Hook | Return | Purpose |
+|:-----|:-------|:--------|
+| initHook() | void | Task initialize, runs before input data is assigned |
+| configHook(ITaskConfig) | ITaskConfig | Task configuration assignment, by default the config is assigned to self.config, in this hook, the config can be modified. the modified config has to call parent method (`super().configHook(ITaskConfig)`) |
+| inputHook(ITaskInput[]) | data[] | Data input array assign, by default the data is assigned to self.data, in this hook, the data can be modified. the modified data has to call parent method (`super().inputHook(ITaskInput)`) |
+| validateHook() | boolean | Validate the input data and return True if the input data validated or False if not |
+| executeHook() | void | Data execution hook. Here the task logic is done |
+| outputHook() | ITaskOutput | The hook is run after execution is done and the `status` changed to `COMPLETED` |
+| idleHook() | void | The Hook is run when `status` changed to `IDLE` |
+
+##### 4.1.1.3 Methods
+| Method | Purpose |
+|:-------|:--------|
+| complete() | `status` changed to `COMPLETED` |
+| error(e) | In case of exception call this method with the Exception object, `status` changed to `ERROR` |
+
+#### 4.1.2   Stimulus/Response Sequences
+| Stimulus | Response |
+|:---------|:---------|
+| Task object created | initHook is called |
+| Task configuration is assigned | configHook is called with the task configuration as param. if this hook is implemented the configuration can be changed inside the hook function and the modified version has to be passed to parent function (`super().configHook(ITaskConfig)`). The configuration can be accessed using `self.config` property  |
+| Task input data is assigned | inputHook is called with the task input data array as param. The task can receive data from one or more previous tasks so we use array. if this hook is implemented the data can be changed inside the hook function and the modified version has to be passed to parent function (`super().inputHook(ITaskInput[])`). The data can be accessed using `self.in_data` property |
+| Validate task input | validateHook is called in order to validate if the input data are valid, in case of invalid data `error(e)` method will be called. |
+| Execution | executeHook is called in order to start the task execution. At the end the task must call `complete()` or `error(e)` methods.  |
+| Task execution complete - successfully | The task output has to be assigned to `self.out_data` property and `self.complete()` method has to be called |
+| Task execution complete - failed | In case the task cannot be completed or something goes wrong, the method `self.error(e)` has to be called. The first param must be the Exception |
+
+#### 4.1.3   Functional Requirements
+* REQ-1: ITaskInput - [FEATURE-2](#FEATURE-2)
+* REQ-2: ITaskOutput - [FEATURE-3](#FEATURE-3)
+
+### 4.2 ITaskInput
+> ID: <a id='FEATURE-2'>FEATURE-2</a>
+#### 4.2.1 Description
+Interface represent a the task input data. 
+##### 4.2.1.1 Properties (@property)
+| Property | Getter | Setter | Type | Description |
+|:---------|:---------:|:---------:|:---------|:------------|
+| data | :heavy_check_mark: | :heavy_check_mark: | any | Get/Set the input data |
+| source | :heavy_check_mark: | | string | Get the `TaskSource` object | 
+
+
 
 ##### 4.1.1.2 Lifecycle Hooks
 | Hook | Return | Purpose |
@@ -136,9 +196,9 @@ The abstraction class for a task contains the base needed implementation for the
 | Task execution complete - successfully | The task output has to be assigned to `self.out_data` property and `self.complete()` method has to be called |
 | Task execution complete - failed | In case the task cannot be completed or something goes wrong, the method `self.error(e)` has to be called. The first param must be the Exception |
 
-
-List the sequences of user actions and system responses that stimulate the behavior defined for this feature. These will correspond to the dialog elements associated with use cases.
 #### 4.1.3   Functional Requirements
-* REQ-1: [ITaskInput](#FEATURE-1) - TBD
-* REQ-2: ITaskOutput - TBD
+* REQ-1: TaskSource - [FEATURE-4](#FEATURE-4)
+* REQ-2: ITaskOutput - [FEATURE-3](#FEATURE-3)
+
+
 
