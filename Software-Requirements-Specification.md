@@ -1,4 +1,5 @@
 
+
 # Software Requirements Specification
 ### For Happy Tasks
 * Version 1.0 approved
@@ -116,7 +117,7 @@ The Flow is in change to manage the dependecices between the tasks. The task wor
 | flow | The `Flow` details that contains: session_id, timestamp, caller_task |
 | in_data | Array of input data. in some senerius the task can be depend on 1 or more other tasks,  in case of multiple task, the input data assigned as array. each element must contains the data itself and a source property.
 
-##### 4.1.1.1 Progress status
+##### 4.1.1.1 Progress Status
 The task must be in one of the following progress status. The status is declared by the task depends on the progress.
 * `NOT_STARTED` - The task not started yet
 * `RUNNING` - The task is executing the logic
@@ -124,7 +125,13 @@ The task must be in one of the following progress status. The status is declared
 * `ERROR` - The task is failure to validate the input data or the execution failure.
 
 ##### 4.1.1.2 Lifecycle 
-The task has lifecycle, like any other creature. Its burn, its learn, its work, its die.
+The task has lifecycle, like any other creature. Its born, its learn, its work, its die.
+| Name | Description |
+|:---------|:---------|
+| Init | Task initialization, in this stage the task is being created, still not configuration or data is knowen |
+| Config | The task receive the configuration |
+| Data | The task recive the data from previus task
+
 | Hook | Return | Purpose |
 |:-----|:-------|:--------|
 | initHook() | void | Task initialize, runs before input data is assigned |
