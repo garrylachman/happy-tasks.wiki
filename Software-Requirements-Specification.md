@@ -1,3 +1,4 @@
+
 # Software Requirements Specification
 ### For Happy Tasks
 * Version 1.0 approved
@@ -124,37 +125,38 @@ The task must be in one of the following progress status. The status is declared
 
 #### 4.1.4 Lifecycle 
 The task has lifecycle, like any other creature. Its born, its learn, its work, its die. Each step in the lifecycle has to be hookable.
+
 | Name | Progress Status | Description |
-|:---------|:---------|:---------
+|:---------|:---------|:---------|
 | **Init** | `NOT_STARTED` | Task initialization, in this stage the task is being created, still not configuration or data is knowen |
 | **Config** | `NOT_STARTED` | The task is receiving the configuration from the flow |
 | **Data** | `NOT_STARTED` | The task is receiving the data from previus task |
 | **Pre Validation** | `NOT_STARTED` | The task is validating the input data |
 | **Execution** | `RUNNING` | The tasks main logic, the tasks magic is done here |
 | **Post Validation** | `RUNNING` | The task is validating the output data |
-| **End of Life** | `COMPLETED||ERROR` | The task is complete or failure, the output data is ready. |
-| **R.I.P** | `COMPLETED||ERROR` | Rest in Peace. The object is being destroyed |
+| **End of Life** | `COMPLETED` or `ERROR` | The task is complete or failure, the output data is ready. |
+| **R.I.P** | `COMPLETED` or `ERROR` | Rest in Peace. The object is being destroyed |
 
 
 #### 4.1.5   Stimulus/Response Sequences
-| Stimulus | Response |
-|:---------|:---------|
-| **Task object created** | Init hook is called. New task object is created. |
-| **Task configuration is assigned** | Config hook is called with the task configuration as param. if this hook is implemented the configuration can be changed inside the hook and the modified version has to be passed to method.|
-| :heavy_check_mark: Success | The modifided configuration is assinged to the tasks variable |
-| :x: Fail | The task has to rise an exception, the flow will handle it. |
-| **Task input data is assigned** | Input hook is called with the task input data array as param. The task can receive data from one or more previous tasks so we use array. if this hook is implemented the data can be changed inside the hook and the modified version has to be passed to parent method |
-| :heavy_check_mark: Success | The modifided input data is assinged to the tasks variable |
-| :x: Fail | The task has to rise an exception, the flow will handle it. |
-| **Validate task input** | Pre Validate hook is called in order to validate if the input data are valid, in case of invalid data `error(e)` method will be called. |
-| :heavy_check_mark: Success | The task is ready for execution. The task is change the progress status to `RUNNING`. |
-| :x: Fail | An exception must be created or catched than assigned to a variable. The task is change the progress status to `ERROR`. |
-| **Execution** | Execute hook is called in order to start the task execution. The tasks magic is happen here.  |
-| :heavy_check_mark: Success | The output data is assigned to a variable, waiting for post validation.. |
-| :x: Fail | An exception must be created or catched than assigned to a variable. The task is change the progress status to `ERROR`. |
-| **Validate task output** | Post Validate hook is called in order to validate if the input data are valid, in case of invalid data `error(e)` method will be called. |
-| :heavy_check_mark: Success | The task is change the progress status to `COMPLETED`. |
-| :x: Fail | An exception must be created or catched than assigned to a variable. 
+| | Stimulus | Response |
+|:-:|:---------|:---------|
+| 1 | **Task object created** | Init hook is called. New task object is created. |
+| 2 | **Task configuration is assigned** | Config hook is called with the task configuration as param. if this hook is implemented the configuration can be changed inside the hook and the modified version has to be passed to method.|
+| | :heavy_check_mark: Success | The modifided configuration is assinged to the tasks variable |
+| | :x: Fail | The task has to rise an exception, the flow will handle it. |
+| 3 | **Task input data is assigned** | Input hook is called with the task input data array as param. The task can receive data from one or more previous tasks so we use array. if this hook is implemented the data can be changed inside the hook and the modified version has to be passed to parent method |
+| | :heavy_check_mark: Success | The modifided input data is assinged to the tasks variable |
+| | :x: Fail | The task has to rise an exception, the flow will handle it. |
+| 4 | **Validate task input** | Pre Validate hook is called in order to validate if the input data are valid, in case of invalid data `error(e)` method will be called. |
+| | :heavy_check_mark: Success | The task is ready for execution. The task is change the progress status to `RUNNING`. |
+| | :x: Fail | An exception must be created or catched than assigned to a variable. The task is change the progress status to `ERROR`. |
+| 5 | **Execution** | Execute hook is called in order to start the task execution. The tasks magic is happen here.  |
+| | :heavy_check_mark: Success | The output data is assigned to a variable, waiting for post validation.. |
+| | :x: Fail | An exception must be created or catched than assigned to a variable. The task is change the progress status to `ERROR`. |
+| 6 | **Validate task output** | Post Validate hook is called in order to validate if the input data are valid, in case of invalid data `error(e)` method will be called. |
+| | :heavy_check_mark: Success | The task is change the progress status to `COMPLETED`. |
+| | :x: Fail | An exception must be created or catched than assigned to a variable. 
 
 #### 4.1.6  Functional Requirements
 
