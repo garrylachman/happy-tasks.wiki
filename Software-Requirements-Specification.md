@@ -1,4 +1,3 @@
-
 # Software Requirements Specification
 ### For Happy Tasks
 * Version 1.0 approved
@@ -177,7 +176,7 @@ Example:
 The Flow:
 ![Flow Example](https://raw.githubusercontent.com/garrylachman/happy-tasks/wiki-files/srs/images/Flow_Example.png)
 
- `logReaderTask` is our first task. The input data is an absolute path to log file or logs folder+file pattern provided by the flow. There are no dependencies on other tasks. Our logic is to scan the logs folder (in case we provide folder+patten), open & read the file/s line by line. We don't parse the file to separate the logic between tasks and option to use the same task with different config.
+`logReaderTask` is our first task. The input data is an absolute path to log file or logs folder+file pattern provided by the flow. There are no dependencies on other tasks. Our logic is to scan the logs folder (in case we provide folder+patten), open & read the file/s line by line. We don't parse the file to separate the logic between tasks and option to use the same task with different config.
 If the task complete successfully we trigger the `parseLogsTask`, in case of an error we trigger `reportAdministratorTask`.
 
 > `logReaderTask` config section in YAML format.
@@ -186,15 +185,15 @@ If the task complete successfully we trigger the `parseLogsTask`, in case of an 
 name: logReaderTask
 task: tasks.fs.FileReader
 config:
-	output: list
+  output: list
 input_data:
-	directory: "/var/log/"
-	pattern: "users_[0-9]+.log"
+  directory: "/var/log/"
+  pattern: "users_[0-9]+.log"
 triggers:
-	complete:
-		- parseLogsTask
-	error:
-		- reportAdministratorTask
+  complete:
+    - parseLogsTask
+  error:
+    - reportAdministratorTask
 ```
 
 
@@ -208,16 +207,15 @@ In case of an error, we trigger `sendAlertTask`.
 name: parseLogsTask
 task: tasks.custom.ParseLogs
 dependencies:
-	tasks:
-		- logReaderTask
+  tasks:
+    - logReaderTask
 triggers:
-	complete:
-		- suspendUsersTask
-		- sendAlertTask
-	error:
-		- reportAdministratorTask
+  complete:
+    - suspendUsersTask
+    - sendAlertTask
+  error:
+    - reportAdministratorTask
 ```
-
 
 `suspendUsersTask` is receiving aggregated bandwidth usage by users, this task is in a change to suspend users that spent their bandwidth limit. We can use the config to specify the threshold. This task does not trigger more tasks.
 
@@ -227,15 +225,15 @@ triggers:
 name: suspendUsersTask
 task: tasks.custom.users.Suspend
 config:
-	threshold: 
-		unit: MB
-		value: 500
+  threshold: 
+    unit: MB
+    value: 500
 dependencies:
-	tasks:
-		- parseLogsTask
+  tasks:
+    - parseLogsTask
 triggers:
-	error:
-		- reportAdministratorTask
+  error:
+    - reportAdministratorTask
 ```
 
 `sendAlertTask` is receiving aggregated bandwidth usage by users, this task is sending email to users before reach thier limits. We can use the config to specify the threshold. This task does not trigger more tasks.
@@ -246,16 +244,16 @@ triggers:
 name: sendAlertTask
 task: tasks.custom.users.Alert
 config:
-	threshold: 
-		unit: MB
-		value: 400
-	email: true
+  threshold: 
+    unit: MB
+    value: 400
+    email: true
 dependencies:
-	tasks:
-		- parseLogsTask
+  tasks:
+    - parseLogsTask
 triggers:
-	error:
-		- reportAdministratorTask
+  error:
+    - reportAdministratorTask
 ```
 
 `reportAdministratorTask` is our fallback task in case of error, the task is receving the error message from the failure task. This task can send email report or any job.
@@ -266,15 +264,15 @@ triggers:
 name: reportAdministratorTask
 task: tasks.custom.report.Email
 config:
-	email:
-		to:
-			- support@example.com
-			- admin@example.com
-		smtp:
-			host: smtp.example.com
-			port: 25
-			username: username1
-			password: password1
+  email:
+    to:
+      - support@example.com
+      - admin@example.com
+    smtp:
+      host: smtp.example.com
+      port: 25
+      username: username1
+      password: password1
 ```
 
 
