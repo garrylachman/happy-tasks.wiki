@@ -1,3 +1,4 @@
+
 # Software Requirements Specification
 ### For Happy Tasks
 * Version 1.0 approved
@@ -174,14 +175,107 @@ Example:
 -  In case of error - send email to administrator.
 
 The Flow:
+![Flow Example](https://raw.githubusercontent.com/garrylachman/happy-tasks/wiki-files/srs/images/Flow_Example.png)
 
-| Task | Depends On | Input | Output | On Complete | On Error |
-|--|--|--|--|--|--|
-| logReaderTask | | log path | raw rows | parseLogsTask | reportAdministratorTask |
-| parseLogsTask | logReaderTask | raw logs | usage per user | suspedUserAccountsTask, sendAlertEmailTask | reportAdministratorTask |
-| suspedUserAccountsTask | parseLogsTask | usage per user | flow complete | reportAdministratorTask | parseLogsTask |
-| sendAlertEmailTask | parseLogsTask | usage per user | | flow complete | reportAdministratorTask |
-| reportAdministratorTask | | error | | flow error | flow error |
+ `logReaderTask` is our first task. The input data is an absolute path to log file or logs folder+file pattern provided by the flow. There are no dependencies on other tasks. Our logic is to scan the logs folder (in case we provide folder+patten), open & read the file/s line by line. We don't parse the file to separate the logic between tasks and option to use the same task with different config.
+If the task complete successfully we trigger the `parseLogsTask`, in case of an error we trigger `reportAdministratorTask`.
+
+> `logReaderTask` config section in YAML format.
+
+```yml
+name: logReaderTask
+task: tasks.fs.FileReader
+config:
+	output: list
+input_data:
+	directory: "/var/log/"
+	pattern: "users_[0-9]+.log"
+triggers:
+	complete:
+		- parseLogsTask
+	error:
+		- reportAdministratorTask
+```
+
+
+`parseLogsTask` is receiving as input the output of the previous task. In `logReaderTask` config we specify `list` as output format, this configuration must be handled in the task. The task logic is to aggregate the log row and calculate how much each bandwidth each user used. This task depended on `logReaderTask`, we have to specify this.
+If the task completes successfully, we trigger two tasks: `suspendUsersTask` and `sendAlertTask`, the tasks will be executed together.
+In case of an error, we trigger `sendAlertTask`.
+
+> `parseLogsTask` config section in YAML format.
+
+```yml
+name: parseLogsTask
+task: tasks.custom.ParseLogs
+dependencies:
+	tasks:
+		- logReaderTask
+triggers:
+	complete:
+		- suspendUsersTask
+		- sendAlertTask
+	error:
+		- reportAdministratorTask
+```
+
+
+`suspendUsersTask` is receiving aggregated bandwidth usage by users, this task is in a change to suspend users that spent their bandwidth limit. We can use the config to specify the threshold. This task does not trigger more tasks.
+
+> `suspendUsersTask` config section in YAML format.
+
+```yml
+name: suspendUsersTask
+task: tasks.custom.users.Suspend
+config:
+	threshold: 
+		unit: MB
+		value: 500
+dependencies:
+	tasks:
+		- parseLogsTask
+triggers:
+	error:
+		- reportAdministratorTask
+```
+
+`sendAlertTask` is receiving aggregated bandwidth usage by users, this task is sending email to users before reach thier limits. We can use the config to specify the threshold. This task does not trigger more tasks.
+
+> `sendAlertTask` config section in YAML format.
+
+```yml
+name: sendAlertTask
+task: tasks.custom.users.Alert
+config:
+	threshold: 
+		unit: MB
+		value: 400
+	email: true
+dependencies:
+	tasks:
+		- parseLogsTask
+triggers:
+	error:
+		- reportAdministratorTask
+```
+
+`reportAdministratorTask` is our fallback task in case of error, the task is receving the error message from the failure task. This task can send email report or any job.
+
+> `reportAdministratorTask` config section in YAML format.
+
+```yml
+name: reportAdministratorTask
+task: tasks.custom.report.Email
+config:
+	email:
+		to:
+			- support@example.com
+			- admin@example.com
+		smtp:
+			host: smtp.example.com
+			port: 25
+			username: username1
+			password: password1
+```
 
 
 #### 4.2.2 Inputs
