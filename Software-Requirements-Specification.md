@@ -357,55 +357,30 @@ tasks: #Tasks list
         password: password1
 ```
 
-#### 4.2.2 Inputs
-| Name | Description |
-|:---------|:---------|
-| **name** | Task friendly name |
-| **config** | The task configurations. The config can be generated from flow config or by caller task |
-| **flow** | The `Flow` details that contains: session_id, timestamp, caller_task |
-| **in_data** | Array of input data. in some senerius the task can be depend on 1 or more other tasks,  in case of multiple task, the input data assigned as array. each element must contains the data itself and a source property.
+#### 4.2.3 Execution
+The execution is done by a different process called `Executer`. The task details are sent via IPC to the executor. The flow just sends the jobs to the executor and wait for the results.
+Multiple tasks can be sent to the `Executer` is thier dependecies already executed. The `Executer` manage an internal queue for execution.
 
-#### 4.2.3 Progress Status
-The task must be in one of the following progress status. The status is declared by the task depends on the progress.
-* `NOT_STARTED` - The task not started yet
-* `RUNNING` - The task is executing the logic
-* `COMPLETED` - The task complete the execution
-* `ERROR` - The task is failure to validate the input data or the execution failure.
-
-#### 4.2.4 Lifecycle 
-The task has lifecycle, like any other creature. Its born, its learn, its work, its die. Each step in the lifecycle has to be hookable.
-
-| Name | Progress Status | Description |
-|:---------|:---------|:---------|
-| **Init** | `NOT_STARTED` | Task initialization, in this stage the task is being created, still not configuration or data is knowen |
-| **Config** | `NOT_STARTED` | The task is receiving the configuration from the flow |
-| **Data** | `NOT_STARTED` | The task is receiving the data from previus task |
-| **Pre Validation** | `NOT_STARTED` | The task is validating the input data |
-| **Execution** | `RUNNING` | The tasks main logic, the tasks magic is done here |
-| **Post Validation** | `RUNNING` | The task is validating the output data |
-| **End of Life** | `COMPLETED` or `ERROR` | The task is complete or failure, the output data is ready. |
-| **R.I.P** | `COMPLETED` or `ERROR` | Rest in Peace. The object is being destroyed |
-
+#### 4.2.4 Lifecycle
+The flow lifecycle starts when the scheduler decides to begin the `Flow`. The schedule parameters are configurable via the `Flow` YAML file.
+The first task is sent to the `Executer`. The first task is the entry point task defined in `Flow` YAML.
+Complete or Errors triggers must trigger the next tasks. 
+The flow ends when no more tasks to execute. When the last triggered task has been completed, the flow will be reported as successful or failure.
 
 #### 4.2.5   Stimulus/Response Sequences
 | | Stimulus | Response |
 |:-:|:---------|:---------|
-| 1 | **Task object created** | Init hook is called. New task object is created. |
-| 2 | **Task configuration is assigned** | Config hook is called with the task configuration as param. if this hook is implemented the configuration can be changed inside the hook and the modified version has to be passed to method.|
-| | :heavy_check_mark: Success | The modifided configuration is assinged to the tasks variable |
-| | :x: Fail | The task has to rise an exception, the flow will handle it. |
-| 3 | **Task input data is assigned** | Input hook is called with the task input data array as param. The task can receive data from one or more previous tasks so we use array. if this hook is implemented the data can be changed inside the hook and the modified version has to be passed to parent method |
-| | :heavy_check_mark: Success | The modifided input data is assinged to the tasks variable |
-| | :x: Fail | The task has to rise an exception, the flow will handle it. |
-| 4 | **Validate task input** | Pre Validate hook is called in order to validate if the input data are valid, in case of invalid data `error(e)` method will be called. |
-| | :heavy_check_mark: Success | The task is ready for execution. The task is change the progress status to `RUNNING`. |
-| | :x: Fail | An exception must be created or catched than assigned to a variable. The task is change the progress status to `ERROR`. |
-| 5 | **Execution** | Execute hook is called in order to start the task execution. The tasks magic is happen here.  |
-| | :heavy_check_mark: Success | The output data is assigned to a variable, waiting for post validation.. |
-| | :x: Fail | An exception must be created or catched than assigned to a variable. The task is change the progress status to `ERROR`. |
-| 6 | **Validate task output** | Post Validate hook is called in order to validate if the input data are valid, in case of invalid data `error(e)` method will be called. |
-| | :heavy_check_mark: Success | The task is change the progress status to `COMPLETED`. |
-| | :x: Fail | An exception must be created or catched than assigned to a variable. 
+| 1 | **Parsing Configuration** | The first action of the flow is to load the YAML configuration file. |
+| | :heavy_check_mark: Success | The flow can contiune. |
+| | :x: Fail | Throws an Exception, the `Deamon` will catch the exception and report it. |
+| 2 | **The flow ready for entry point execution** | The flow loaded and validate the configuration file. Now the first task sent to `Executor`. |
+| | :heavy_check_mark: Success | The executed task complete trigger tasks is sent to `Executer` |
+| | :x: Fail | The executed task error trigger tasks is sent to `Executer`. If no triggers and flow throw Exception. |
+| 3 | **Task execution completed** | Task that sent to execution is retuned successfully |
+| _Triggers_ | With dependencies | The task has on complete triggers buy some of the triggered tasks have dependencies on tasks that still executing. In this case we will wait untill all dependencies will be completed. |
+| _Triggers_ | Without dependencies | The tasks sent to the `Executer`. |
+| _Triggers_ | Mixed | Only the tasks that has all the dependencies or tasks without dependencies are sent to the `Executer`. |
+| ~~_Triggers_~~ |  | No new tasks is sent to the `Executer`. No action is taken in case other tasks will trigger new tasks. |
 
 #### 4.2.6  Functional Requirements
 
