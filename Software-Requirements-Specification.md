@@ -166,16 +166,17 @@ If the Task is the micro - the job itself, the Flow is the macro plan. Here we d
 
 The Flow handle the dependencies between  the tasks and  the triggers of  each Task in case of successful run or exception.
 
-
-Example:
+#### 4.2.2 Example
 -  We provide HTTP proxy services, and our users are limited in the amount of bandwidth they can consume.
 -  The proxy server writes log files for every request includes the bandwidth spent.
 -  In case the user spends his bandwidth cap, we send an alert email and suspend the account.
 -  In case of error - send email to administrator.
 
-The Flow:
-![Flow Example](https://raw.githubusercontent.com/garrylachman/happy-tasks/wiki-files/srs/images/Flow_Example.png)
+##### 4.2.2.1 Flow Sequence Diagram
 
+![Flow Sequence Diagram](https://raw.githubusercontent.com/garrylachman/happy-tasks/wiki-files/srs/images/Flow_Example.png)
+
+##### 4.2.2.2 Flow Tasks
 `logReaderTask` is our first task. The input data is an absolute path to log file or logs folder+file pattern provided by the flow. There are no dependencies on other tasks. Our logic is to scan the logs folder (in case we provide folder+patten), open & read the file/s line by line. We don't parse the file to separate the logic between tasks and option to use the same task with different config.
 If the task complete successfully we trigger the `parseLogsTask`, in case of an error we trigger `reportAdministratorTask`.
 
@@ -275,6 +276,86 @@ config:
       password: password1
 ```
 
+##### 4.2.2.3 Flow Config
+The flow config contains all the flow tasks with their config. This example includes all the tasks configuration we demonstrate in previous section.
+
+```yml
+vars: #Use of YAML anchors to avoid typos
+  tasks:
+    - &logReaderTask "logReaderTask"
+    - &parseLogsTask "parseLogsTask"
+    - &reportAdministratorTask "reportAdministratorTask"
+    - &suspendUsersTask "suspendUsersTask"
+    - &sendAlertTask "sendAlertTask"
+
+name: usersUsageFlow #Flow name
+schedule: #Flow schedule (like crontab)
+  enabled: true
+  crontab: "*/15 * * * *" #Crontab format schedule
+entrypoint: *logReaderTask #Entrypoint task
+
+tasks: #Tasks list
+- name: *logReaderTask
+  task: tasks.fs.FileReader
+  config:
+    output: list
+  input_data:
+    directory: "/var/log/"
+    pattern: users_[0-9]+.log
+  triggers:
+    complete:
+      - *parseLogsTask
+    error:
+      - *reportAdministratorTask
+- name: *parseLogsTask
+  task: tasks.custom.ParseLogs
+  dependencies:
+    tasks:
+      - *logReaderTask
+  triggers:
+    complete:
+      - *suspendUsersTask
+      - *sendAlertTask
+    error:
+      - *reportAdministratorTask
+- name: *suspendUsersTask
+  task: tasks.custom.users.Suspend
+  config:
+    threshold:
+      unit: MB
+      value: 500
+  dependencies:
+    tasks:
+      - *parseLogsTask
+  triggers:
+    error:
+      - *reportAdministratorTask
+- name: *sendAlertTask
+  task: tasks.custom.users.Alert
+  config:
+    threshold:
+      unit: MB
+      value: 400
+      email: true
+  dependencies:
+    tasks:
+      - *parseLogsTask
+  triggers:
+    error:
+      - *reportAdministratorTask
+- name: *reportAdministratorTask
+  task: tasks.custom.report.Email
+  config:
+    email:
+      to:
+        - support@example.com
+        - admin@example.com
+      smtp:
+        host: smtp.example.com
+        port: 25
+        username: username1
+        password: password1
+```
 
 #### 4.2.2 Inputs
 | Name | Description |
