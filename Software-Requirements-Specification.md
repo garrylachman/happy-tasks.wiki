@@ -92,6 +92,7 @@ The API and the dashboard communicate using the HTTP protocol. The port & the bi
 ###### Tasks
 The tasks can interact with different external interfaces like HTTP Calls, Database servers, Network FS or E-Mail. A custom task can implement any protocol that allowed in the server's firewall.
 
+
 ## System Features
 
 ### 4.1 Task
@@ -117,10 +118,8 @@ The Flow is in change to manage the dependecices between the tasks. The task wor
 
 #### 4.1.3 Progress Status
 The task must be in one of the following progress status. The status is declared by the task depends on the progress.
-* `NOT_STARTED` - The task not started yet
-* `RUNNING` - The task is executing the logic
-* `COMPLETED` - The task complete the execution
-* `ERROR` - The task is failure to validate the input data or the execution failure.
+
+For more details see [TaskStatus](#52-TaskStatus).
 
 #### 4.1.4 Lifecycle 
 The task has lifecycle, like any other creature. Its born, its learn, its work, its die. Each step in the lifecycle has to be hookable.
@@ -405,14 +404,25 @@ The executor is configured via the daemon. Only the options will be covered here
 
 | Name | Type | Description |
 |:---------|:--|:---------|
-| **ipc_listen_host** | string | IPC listen host, for local binding use 127.0.0.1 (default), private network ip for private network access or 0.0.0.0 for public. |
-| **ipc_listen_port** | int | IPC listen port (default 9000) |
-| **workers** | int | Number of workers (threads, default 1). |
-| **log_dir** | string | Logs directory. |
-| **log_level** | string | Logger level, options: ALL, DEBUG, INFO, WARN, ERROR, FATAL, OFF |
+| **ipc.host** | string | IPC listen host, for local binding use 127.0.0.1 (default), private network ip for private network access or 0.0.0.0 for public. |
+| **ipc.port** | int | IPC listen port (default 9000) |
+| **workers.min** | int | Min number of workers (threads, default 1). |
+| **workers.max** | int | Max number of workers (threads, default 1). |
+| **log.dir** | string | Logs directory. |
+| **log.level** | [ErrorLevel](#51-ErrorLevel) | Logger level. |
 
-
-
+> Executor YAML config section 
+```YAML
+ipc:
+  host: 127.0.0.1
+  port: 9000
+log:
+  dir: "/var/logs/happy_tasks"
+  level: 1
+workers:
+  min: 1
+  max: 5
+```
 
 #### 4.3.5   Stimulus/Response Sequences
 | | Stimulus | Response |
@@ -423,3 +433,38 @@ The executor is configured via the daemon. Only the options will be covered here
 
 
 #### 4.3.6  Functional Requirements
+
+## Enumerations
+An enumeration is a set of symbolic names (members) bound to unique, constant values. Within an enumeration, the members can be compared by identity, and the enumeration itself can be iterated over.
+
+### 5.1 ErrorLevel
+| Name | Value |
+|:--|:--|
+| **OFF** | 0 |
+| **DEBUG** | 1 |
+| **INFO** | 2 |
+| **WARN** | 3 |
+| **ERROR** | 4 |
+| **FATAL** | 5 |
+| **ALL** | 6 |
+
+### 5.2 TaskStatus
+| Name | Value | Description |
+|:--|:--|:--|
+| **NOT_STARTED** | 0 | The task not started yet |
+| **RUNNING** | 1 | The task is executing the logic |
+| **COMPLETED** | 2 | The task complete the execution |
+| **ERROR** | 3 | The task is failure to validate the input data or the execution failure |
+
+## Exceptions
+When an error occurs, or exception as we call it, Python will normally stop and generate an error message. Happy tasks provides and handle set of custom exception.
+
+### 6.1 ConfigException
+#### 6.1.1 TaskConfigException
+#### 6.1.2 FlowConfigException
+#### 6.1.3 DaemonConfigException
+#### 6.1.4 ExecutorConfigException
+### 6.2 TaskValidationException
+### 6.3 TimeoutException
+#### 6.3.1 TaskTimeoutException
+#### 6.3.2 FlowTimeoutException
