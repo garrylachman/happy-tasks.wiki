@@ -160,7 +160,7 @@ The task has lifecycle, like any other creature. Its born, its learn, its work, 
 #### 4.1.6  Functional Requirements
 
 ### 4.2 Flow
-> ID: <a id='FEATURE-1'>FEATURE-2</a>
+> ID: <a id='FEATURE-2'>FEATURE-2</a>
 #### 4.2.1 Description
 If the Task is the micro - the job itself, the Flow is the macro plan. Here we design the sequence of tasks, their inputs, configs, the triggers. The Flow is in charge of how when running when and the result of each action.
 
@@ -381,6 +381,45 @@ The flow ends when no more tasks to execute. When the last triggered task has be
 | _Triggers_ | Without dependencies | The tasks sent to the `Executer`. |
 | _Triggers_ | Mixed | Only the tasks that has all the dependencies or tasks without dependencies are sent to the `Executer`. |
 | ~~_Triggers_~~ |  | No new tasks is sent to the `Executer`. No action is taken in case other tasks will trigger new tasks. |
+| 4 | **No tasks left for execution** | The flow is completed, reports back to the `Deamon` as completed task. |
 
 #### 4.2.6  Functional Requirements
+* [FEATURE-1](#FEATURE-1) - Task
+* [FEATURE-3](#FEATURE-3) -Executer
 
+
+### 4.3 Executer
+> ID: <a id='FEATURE-3'>FEATURE-3</a>
+#### 4.3.1 Description
+A separate process that communicates with the daemon using IPC (Inter-Process Communication) to receive tasks to execute. The executer contains two separate parts.
+
+##### 4.3.1.1 Executer Queue
+The queue holds the tasks for execution. Each task the IPC got goes to the queue and wait for pick up.
+##### 4.3.1.2 Executer Workers
+Each Worker run on its own thread. The worker is pulling the queue for a task for execution, execute the task, return the output, and pull next task.
+##### 4.3.1.3 Executer Sequence Diagram
+![Executer Sequence Diagram](https://raw.githubusercontent.com/garrylachman/happy-tasks/wiki-files/srs/images/Executer_Sequenece.png)
+
+#### 4.3.2 Config Options
+The executor is configured via the daemon. Only the options will be covered here. The implementation will be described in the Daemon section.
+
+| Name | Type | Description |
+|:---------|:--|:---------|
+| **ipc_listen_host** | string | IPC listen host, for local binding use 127.0.0.1 (default), private network ip for private network access or 0.0.0.0 for public. |
+| **ipc_listen_port** | int | IPC listen port (default 9000) |
+| **workers** | int | Number of workers (threads, default 1). |
+| **log_dir** | string | Logs directory. |
+| **log_level** | string | Logger level, options: ALL, DEBUG, INFO, WARN, ERROR, FATAL, OFF |
+
+
+
+
+#### 4.3.5   Stimulus/Response Sequences
+| | Stimulus | Response |
+|:-:|:---------|:---------|
+| 1 | **Task configuration is assigned** | Config hook is called with the task configuration as param. if this hook is implemented the configuration can be changed inside the hook and the modified version has to be passed to method.|
+| | :heavy_check_mark: Success | The modifided configuration is assinged to the tasks variable |
+| | :x: Fail | The task has to rise an exception, the flow will handle it. |
+
+
+#### 4.3.6  Functional Requirements
