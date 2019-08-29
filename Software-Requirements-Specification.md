@@ -157,6 +157,8 @@ The task has lifecycle, like any other creature. Its born, its learn, its work, 
 | | :x: Fail | An exception must be created or catched than assigned to a variable. 
 
 #### 4.1.6  Functional Requirements
+* [Enumerations](#Enumerations)
+	* [TaskStatus](#52-TaskStatus)
 
 ### 4.2 Flow
 > ID: <a id='FEATURE-2'>FEATURE-2</a>
@@ -369,7 +371,7 @@ The flow ends when no more tasks to execute. When the last triggered task has be
 #### 4.2.5   Stimulus/Response Sequences
 | | Stimulus | Response |
 |:-:|:---------|:---------|
-| 1 | **Parsing Configuration** | The first action of the flow is to load the YAML configuration file. |
+| 1 | **Parsing configuration** | The first action of the flow is to load the YAML configuration file. |
 | | :heavy_check_mark: Success | The flow can contiune. |
 | | :x: Fail | Throws an Exception, the `Deamon` will catch the exception and report it. |
 | 2 | **The flow ready for entry point execution** | The flow loaded and validate the configuration file. Now the first task sent to `Executor`. |
@@ -384,7 +386,7 @@ The flow ends when no more tasks to execute. When the last triggered task has be
 
 #### 4.2.6  Functional Requirements
 * [FEATURE-1](#FEATURE-1) - Task
-* [FEATURE-3](#FEATURE-3) -Executer
+* [FEATURE-3](#43-Executer) -Executer
 
 
 ### 4.3 Executer
@@ -427,12 +429,25 @@ workers:
 #### 4.3.5   Stimulus/Response Sequences
 | | Stimulus | Response |
 |:-:|:---------|:---------|
-| 1 | **Task configuration is assigned** | Config hook is called with the task configuration as param. if this hook is implemented the configuration can be changed inside the hook and the modified version has to be passed to method.|
-| | :heavy_check_mark: Success | The modifided configuration is assinged to the tasks variable |
-| | :x: Fail | The task has to rise an exception, the flow will handle it. |
+| 1 | **Parsing configuration** | The executor parsing the configuration. |
+| | :heavy_check_mark: Success | Continue to initialization |
+| | :x: Fail | Rise [ExecutorConfigException](614-ExecutorConfigException) exception |
+| 2 | **Start workers** | The executor starting worker threads, the number of threads specified in the config |
+| | :heavy_check_mark: Success | Workers waiting for work |
+| | :x: Fail | Rise [ExecutorWorkersException](65-ExecutorWorkersException) exception |
+| 3 | **Start IPC** | The IPC is started and try to bind on provided host and ported gived in config. |
+| | :heavy_check_mark: Success | The IPC is listening for incoming tasks |
+| | :x: Fail | Rise [IPCBindException](641-IPCBindException) exception |
 
 
 #### 4.3.6  Functional Requirements
+* [FEATURE-4](#44-Daemon) -Daemon
+* [Exceptions](#Exceptions)
+	* [IPCBindException](641-IPCBindException)
+	* [ExecutorWorkersException](65-ExecutorWorkersException)
+	* [ExecutorConfigException](614-ExecutorConfigException)
+* [Enumerations](#Enumerations)
+	* [ErrorLevel](#51-ErrorLevel)
 
 ## Enumerations
 An enumeration is a set of symbolic names (members) bound to unique, constant values. Within an enumeration, the members can be compared by identity, and the enumeration itself can be iterated over.
@@ -468,3 +483,6 @@ When an error occurs, or exception as we call it, Python will normally stop and 
 ### 6.3 TimeoutException
 #### 6.3.1 TaskTimeoutException
 #### 6.3.2 FlowTimeoutException
+### 6.4 IPCException
+#### 6.4.1 IPCBindException
+### 6.5 ExecutorWorkersException
