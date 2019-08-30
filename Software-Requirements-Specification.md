@@ -4,76 +4,7 @@
 * Prepared by [Garry Lachman](https://github.com/garrylachman)
 * 15/08/2019
 
-# Table of Contents
-	1. [For Happy Tasks](#for-happy-tasks) 
-	1. [Revision History](#revision-history) 
-1. [1. Introduction](#1-introduction) 
-	1. [1.1 Purpose ](#11-purpose-) 
-	1. [1.2 Product Scope](#12-product-scope) 
-	1. [1.3 References](#13-references) 
-1. [2. Overall Description](#2-overall-description) 
-	1. [2.1 Product Perspective](#21-product-perspective) 
-	1. [2.2 Product Functions](#22-product-functions) 
-		1. [2.2.1 Flow](#221-flow) 
-		1. [2.2.2 Executer](#222-executer) 
-	1. [2.3 User Classes and Characteristics](#23-user-classes-and-characteristics) 
-	1. [2.4 Operating Environment](#24-operating-environment) 
-	1. [2.5 Design and Implementation Constraints](#25-design-and-implementation-constraints) 
-	1. [2.6 User Documentation](#26-user-documentation) 
-	1. [2.7 Assumptions and Dependencies](#27-assumptions-and-dependencies) 
-1. [3. External Interface Requirements](#3-external-interface-requirements) 
-	1. [3.1 User Interfaces](#31-user-interfaces) 
-	1. [3.2 Hardware Interfaces](#32-hardware-interfaces) 
-	1. [3.3 Software Interfaces](#33-software-interfaces) 
-			1. [3.3.1 Libraries](#331-libraries) 
-			1. [3.3.2 Multiprocess](#332-multiprocess) 
-			1. [3.3.3 Tasks](#333-tasks) 
-	1. [3.4 Communications Interfaces](#34-communications-interfaces) 
-		1. [3.4.1 API / Dashboard](#341-api-/-dashboard) 
-		1. [3.4.2 Tasks](#342-tasks) 
-1. [4. System Features](#4-system-features) 
-	1. [4.1 Task](#41-task) 
-		1. [4.1.1 Description](#411-description) 
-		1. [4.1.2 Inputs](#412-inputs) 
-		1. [4.1.3 Progress Status](#413-progress-status) 
-		1. [4.1.4 Lifecycle ](#414-lifecycle-) 
-		1. [4.1.5   Stimulus/Response Sequences](#415---stimulus/response-sequences) 
-		1. [4.1.6  Functional Requirements](#416--functional-requirements) 
-	1. [4.2 Flow](#42-flow) 
-		1. [4.2.1 Description](#421-description) 
-		1. [4.2.2 Example](#422-example) 
-			1. [4.2.2.1 Flow Sequence Diagram](#4221-flow-sequence-diagram) 
-			1. [4.2.2.2 Flow Tasks](#4222-flow-tasks) 
-			1. [4.2.2.3 Flow Config](#4223-flow-config) 
-		1. [4.2.3 Execution](#423-execution) 
-		1. [4.2.4 Lifecycle](#424-lifecycle) 
-		1. [4.2.5   Stimulus/Response Sequences](#425---stimulus/response-sequences) 
-		1. [4.2.6  Functional Requirements](#426--functional-requirements) 
-	1. [4.3 Executer](#43-executer) 
-		1. [4.3.1 Description](#431-description) 
-			1. [4.3.1.1 Executer Queue](#4311-executer-queue) 
-			1. [4.3.1.2 Executer Workers](#4312-executer-workers) 
-			1. [4.3.1.3 Executer Sequence Diagram](#4313-executer-sequence-diagram) 
-		1. [4.3.2 Config Options](#432-config-options) 
-		1. [4.3.5   Stimulus/Response Sequences](#435---stimulus/response-sequences) 
-		1. [4.3.6  Functional Requirements](#436--functional-requirements) 
-1. [5. Enumerations](#5-enumerations) 
-	1. [5.1 ErrorLevel](#51-errorlevel) 
-	1. [5.2 TaskStatus](#52-taskstatus) 
-1. [6. Exceptions](#6-exceptions) 
-	1. [6.1 ConfigException](#61-configexception) 
-		1. [6.1.1 TaskConfigException](#611-taskconfigexception) 
-		1. [6.1.2 FlowConfigException](#612-flowconfigexception) 
-		1. [6.1.3 DaemonConfigException](#613-daemonconfigexception) 
-		1. [6.1.4 ExecutorConfigException](#614-executorconfigexception) 
-	1. [6.2 TaskValidationException](#62-taskvalidationexception) 
-	1. [6.3 TimeoutException](#63-timeoutexception) 
-		1. [6.3.1 TaskTimeoutException](#631-tasktimeoutexception) 
-		1. [6.3.2 FlowTimeoutException](#632-flowtimeoutexception) 
-	1. [6.4 IPCException](#64-ipcexception) 
-		1. [6.4.1 IPCBindException](#641-ipcbindexception) 
-	1. [6.5 ExecutorWorkersException](#65-executorworkersexception) 
-
+[TOC]
 
 ### Revision History
 | Name    | Description                     | Revision | Date       |
@@ -135,7 +66,7 @@ Describe the logical characteristics of each interface between the software prod
 ### 3.2 Hardware Interfaces
 Hardware can be used by developer implementation in a custom task.
 ### 3.3 Software Interfaces
-##### 3.3.1 Libraries
+#### 3.3.1 Libraries
 * Python 3.4+
 * [SQLAlchemy](https://www.sqlalchemy.org/) - a Database layer.
   * MySQL Client - [mysqlclient](https://pypi.org/project/mysqlclient/)
@@ -152,11 +83,11 @@ Hardware can be used by developer implementation in a custom task.
 * [object_by_name](https://pypi.org/project/object_by_name/) - Get an object by name or dotted path, import if it necessary
 * [python-interface](https://pypi.org/project/python-interface/) - Python interfaces
 
-##### 3.3.2 Multiprocess
+#### 3.3.2 Multiprocess
 The daemon operates in own process and the executor runs on multiple processes. The communication between the processes works on IPC (Inter-Process Communication) based on TCP/IP. The daemon listens on a specific port and the works connect to daemon port and listen for incoming jobs.
 Working in TCP/IP mode opens the opportunity to run the job across multiple servers.
 
-##### 3.3.3 Tasks
+#### 3.3.3 Tasks
 Each task exposes methods and properties, please read more in tasks feature.
 
 ### 3.4 Communications Interfaces
