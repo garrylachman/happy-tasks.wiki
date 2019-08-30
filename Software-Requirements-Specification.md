@@ -4,9 +4,80 @@
 * Prepared by [Garry Lachman](https://github.com/garrylachman)
 * 15/08/2019
 
-Table of Contents
-=================
- 
+# Table of Contents
+1. [1. Introduction](#1.-introduction) 
+	1. [1.1 Purpose ](#1.1-purpose-) 
+	1. [1.2 Product Scope](#1.2-product-scope) 
+	1. [1.3 References](#1.3-references) 
+1. [2. Overall Description](#2.-overall-description) 
+	1. [2.1 Product Perspective](#2.1-product-perspective) 
+	1. [2.2 Product Functions](#2.2-product-functions) 
+		1. [Flow](#flow) 
+		1. [Executer](#executer) 
+	1. [2.3 User Classes and Characteristics](#2.3-user-classes-and-characteristics) 
+	1. [2.4 Operating Environment](#2.4-operating-environment) 
+	1. [2.5 Design and Implementation Constraints](#2.5-design-and-implementation-constraints) 
+	1. [2.6 User Documentation](#2.6-user-documentation) 
+	1. [2.7 Assumptions and Dependencies](#2.7-assumptions-and-dependencies) 
+1. [3. External Interface Requirements](#3.-external-interface-requirements) 
+	1. [3.1 User Interfaces](#3.1-user-interfaces) 
+	1. [3.2 Hardware Interfaces](#3.2-hardware-interfaces) 
+	1. [3.3 Software Interfaces](#3.3-software-interfaces) 
+			1. [Libraries](#libraries) 
+				1. [Multiprocess](#multiprocess) 
+				1. [Tasks](#tasks) 
+	1. [3.4 Communications Interfaces](#3.4-communications-interfaces) 
+				1. [API / Dashboard](#api-/-dashboard) 
+				1. [Tasks](#tasks) 
+1. [4. System Features](#4.-system-features) 
+	1. [4.1 Task](#4.1-task) 
+		1. [4.1.1 Description](#4.1.1-description) 
+		1. [4.1.2 Inputs](#4.1.2-inputs) 
+		1. [4.1.3 Progress Status](#4.1.3-progress-status) 
+		1. [4.1.4 Lifecycle ](#4.1.4-lifecycle-) 
+		1. [4.1.5   Stimulus/Response Sequences](#4.1.5---stimulus/response-sequences) 
+		1. [4.1.6  Functional Requirements](#4.1.6--functional-requirements) 
+	1. [4.2 Flow](#4.2-flow) 
+		1. [4.2.1 Description](#4.2.1-description) 
+		1. [4.2.2 Example](#4.2.2-example) 
+			1. [4.2.2.1 Flow Sequence Diagram](#4.2.2.1-flow-sequence-diagram) 
+			1. [4.2.2.2 Flow Tasks](#4.2.2.2-flow-tasks) 
+			1. [4.2.2.3 Flow Config](#4.2.2.3-flow-config) 
+		1. [4.2.3 Execution](#4.2.3-execution) 
+		1. [4.2.4 Lifecycle](#4.2.4-lifecycle) 
+		1. [4.2.5   Stimulus/Response Sequences](#4.2.5---stimulus/response-sequences) 
+		1. [4.2.6  Functional Requirements](#4.2.6--functional-requirements) 
+	1. [4.3 Executer](#4.3-executer) 
+		1. [4.3.1 Description](#4.3.1-description) 
+			1. [4.3.1.1 Executer Queue](#4.3.1.1-executer-queue) 
+			1. [4.3.1.2 Executer Workers](#4.3.1.2-executer-workers) 
+			1. [4.3.1.3 Executer Sequence Diagram](#4.3.1.3-executer-sequence-diagram) 
+		1. [4.3.2 Config Options](#4.3.2-config-options) 
+		1. [4.3.5   Stimulus/Response Sequences](#4.3.5---stimulus/response-sequences) 
+		1. [4.3.6  Functional Requirements](#4.3.6--functional-requirements) 
+1. [5. Enumerations](#5.-enumerations) 
+	1. [5.1 ErrorLevel](#5.1-errorlevel) 
+	1. [5.2 TaskStatus](#5.2-taskstatus) 
+1. [6. Exceptions](#6.-exceptions) 
+	1. [6.1 ConfigException](#6.1-configexception) 
+		1. [6.1.1 TaskConfigException](#6.1.1-taskconfigexception) 
+		1. [6.1.2 FlowConfigException](#6.1.2-flowconfigexception) 
+		1. [6.1.3 DaemonConfigException](#6.1.3-daemonconfigexception) 
+		1. [6.1.4 ExecutorConfigException](#6.1.4-executorconfigexception) 
+	1. [6.2 TaskValidationException](#6.2-taskvalidationexception) 
+	1. [6.3 TimeoutException](#6.3-timeoutexception) 
+		1. [6.3.1 TaskTimeoutException](#6.3.1-tasktimeoutexception) 
+		1. [6.3.2 FlowTimeoutException](#6.3.2-flowtimeoutexception) 
+	1. [6.4 IPCException](#6.4-ipcexception) 
+		1. [6.4.1 IPCBindException](#6.4.1-ipcbindexception) 
+	1. [6.5 ExecutorWorkersException](#6.5-executorworkersexception) 
+
+### Revision History
+| Name    | Description                     | Revision | Date       |
+| :------ | :------------------------------ | :------- | :--------- |
+| Initial | Describes Task, Flow & Executor | 1.0.0    | 15/08/2019 |
+
+
 ## 1. Introduction
 ### 1.1 Purpose 
 "Happy Tasks" is an easy Python Framework for building tasks based batch processes. A network of pipelines, triggers, dependencies, workflow management, reporting & scheduling.
@@ -19,7 +90,7 @@ Provide a short description of the software being specified and its purpose, inc
 ### 1.3 References
 TBD
 
-## Overall Description
+## 2. Overall Description
 ### 2.1 Product Perspective
 ![Product Perspective UML](https://raw.githubusercontent.com/garrylachman/happy-tasks/wiki-files/srs/images/Product_Perspective.png)
 
@@ -40,11 +111,11 @@ TBD
 #### Executer
 ![Executer Flow](https://raw.githubusercontent.com/garrylachman/happy-tasks/wiki-files/srs/images/Deamon-Executer-flow.png)
 ### 2.3 User Classes and Characteristics
-| User | Description |
-|:---|:---|
-| Developer | The developer has to build the tasks and the flow sequence. Python knowledge is required. |
+| User        | Description                                                  |
+| :---------- | :----------------------------------------------------------- |
+| Developer   | The developer has to build the tasks and the flow sequence. Python knowledge is required. |
 | DevOps / IT | The server can be installed by the DevOps/IT team or by the developer. |
-| Admin | Admin has the rights to access the dashboard, perform maintenance tasks from the dashboard and modify parameters. | 
+| Admin       | Admin has the rights to access the dashboard, perform maintenance tasks from the dashboard and modify parameters. |
 ### 2.4 Operating Environment
 The software designed to run on Linux server but with small adjustments can be run on any operating system that runs Python 3.x. The hardware requirements depend on the tasks.
 ### 2.5 Design and Implementation Constraints
@@ -55,7 +126,7 @@ Guidelines, documentation & examples will be delivered along with the software.
 * Python 3.4+
 * Pip
 
-## External Interface Requirements
+## 3. External Interface Requirements
 ### 3.1 User Interfaces
 Describe the logical characteristics of each interface between the software product and the users. This may include sample screen images, any GUI standards or product family style guides that are to be followed, screen layout constraints, standard buttons and functions (e.g., help) that will appear on every screen, keyboard shortcuts, error message display standards, and so on. Define the software components for which a user interface is needed. Details of the user interface design should be documented in a separate user interface specification.
 ### 3.2 Hardware Interfaces
@@ -93,7 +164,7 @@ The API and the dashboard communicate using the HTTP protocol. The port & the bi
 The tasks can interact with different external interfaces like HTTP Calls, Database servers, Network FS or E-Mail. A custom task can implement any protocol that allowed in the server's firewall.
 
 
-## System Features
+## 4. System Features
 
 ### 4.1 Task
 > ID: <a id='FEATURE-1'>FEATURE-1</a>
@@ -109,11 +180,11 @@ The task recive an input data from the flow or other tasks. The task can be depe
 The Flow is in change to manage the dependecices between the tasks. The task works in sandbox, its recive input and return output.
 
 #### 4.1.2 Inputs
-| Name | Description |
-|:---------|:---------|
-| **name** | Task friendly name |
+| Name       | Description                                                  |
+| :--------- | :----------------------------------------------------------- |
+| **name**   | Task friendly name                                           |
 | **config** | The task configurations. The config can be generated from flow config or by caller task |
-| **flow** | The `Flow` details that contains: session_id, timestamp, caller_task |
+| **flow**   | The `Flow` details that contains: session_id, timestamp, caller_task |
 | **in_data** | Array of input data. in some senerius the task can be depend on 1 or more other tasks,  in case of multiple task, the input data assigned as array. each element must contains the data itself and a source property.
 
 #### 4.1.3 Progress Status
@@ -124,36 +195,36 @@ For more details see [TaskStatus](#52-TaskStatus).
 #### 4.1.4 Lifecycle 
 The task has lifecycle, like any other creature. Its born, its learn, its work, its die. Each step in the lifecycle has to be hookable.
 
-| Name | Progress Status | Description |
-|:---------|:---------|:---------|
-| **Init** | `NOT_STARTED` | Task initialization, in this stage the task is being created, still not configuration or data is knowen |
-| **Config** | `NOT_STARTED` | The task is receiving the configuration from the flow |
-| **Data** | `NOT_STARTED` | The task is receiving the data from previus task |
-| **Pre Validation** | `NOT_STARTED` | The task is validating the input data |
-| **Execution** | `RUNNING` | The tasks main logic, the tasks magic is done here |
-| **Post Validation** | `RUNNING` | The task is validating the output data |
-| **End of Life** | `COMPLETED` or `ERROR` | The task is complete or failure, the output data is ready. |
-| **R.I.P** | `COMPLETED` or `ERROR` | Rest in Peace. The object is being destroyed |
+| Name                | Progress Status                              | Description                                                  |
+| :------------------ | :------------------------------------------- | :----------------------------------------------------------- |
+| **Init**            | `TaskStatus.NOT_STARTED`                     | Task initialization, in this stage the task is being created, still not configuration or data is knowen |
+| **Config**          | `TaskStatus.NOT_STARTED`                     | The task is receiving the configuration from the flow        |
+| **Data**            | `TaskStatus.NOT_STARTED`                     | The task is receiving the data from previus task             |
+| **Pre Validation**  | `TaskStatus.NOT_STARTED`                     | The task is validating the input data                        |
+| **Execution**       | `TaskStatus.RUNNING`                         | The tasks main logic, the tasks magic is done here           |
+| **Post Validation** | `TaskStatus.RUNNING`                         | The task is validating the output data                       |
+| **End of Life**     | `TaskStatus.COMPLETED` or `TaskStatus.ERROR` | The task is complete or failure, the output data is ready.   |
+| **R.I.P**           | `TaskStatus.COMPLETED` or `TaskStatus.ERROR` | Rest in Peace. The object is being destroyed                 |
 
 
 #### 4.1.5   Stimulus/Response Sequences
-| | Stimulus | Response |
-|:-:|:---------|:---------|
-| 1 | **Task object created** | Init hook is called. New task object is created. |
-| 2 | **Task configuration is assigned** | Config hook is called with the task configuration as param. if this hook is implemented the configuration can be changed inside the hook and the modified version has to be passed to method.|
-| | :heavy_check_mark: Success | The modifided configuration is assinged to the tasks variable |
-| | :x: Fail | The task has to rise an exception, the flow will handle it. |
-| 3 | **Task input data is assigned** | Input hook is called with the task input data array as param. The task can receive data from one or more previous tasks so we use array. if this hook is implemented the data can be changed inside the hook and the modified version has to be passed to parent method |
-| | :heavy_check_mark: Success | The modifided input data is assinged to the tasks variable |
-| | :x: Fail | The task has to rise an exception, the flow will handle it. |
-| 4 | **Validate task input** | Pre Validate hook is called in order to validate if the input data are valid, in case of invalid data `error(e)` method will be called. |
-| | :heavy_check_mark: Success | The task is ready for execution. The task is change the progress status to `RUNNING`. |
-| | :x: Fail | An exception must be created or catched than assigned to a variable. The task is change the progress status to `ERROR`. |
-| 5 | **Execution** | Execute hook is called in order to start the task execution. The tasks magic is happen here.  |
-| | :heavy_check_mark: Success | The output data is assigned to a variable, waiting for post validation.. |
-| | :x: Fail | An exception must be created or catched than assigned to a variable. The task is change the progress status to `ERROR`. |
-| 6 | **Validate task output** | Post Validate hook is called in order to validate if the input data are valid, in case of invalid data `error(e)` method will be called. |
-| | :heavy_check_mark: Success | The task is change the progress status to `COMPLETED`. |
+|      | Stimulus                           | Response                                                     |
+| :--: | :--------------------------------- | :----------------------------------------------------------- |
+|  1   | **Task object created**            | Init hook is called. New task object is created.             |
+|  2   | **Task configuration is assigned** | Config hook is called with the task configuration as param. if this hook is implemented the configuration can be changed inside the hook and the modified version has to be passed to method. |
+|      | :heavy_check_mark: Success         | The modifided configuration is assinged to the tasks variable |
+|      | :x: Fail                           | The task has to rise an exception, the flow will handle it.  |
+|  3   | **Task input data is assigned**    | Input hook is called with the task input data array as param. The task can receive data from one or more previous tasks so we use array. if this hook is implemented the data can be changed inside the hook and the modified version has to be passed to parent method |
+|      | :heavy_check_mark: Success         | The modifided input data is assinged to the tasks variable   |
+|      | :x: Fail                           | The task has to rise an exception, the flow will handle it.  |
+|  4   | **Validate task input**            | Pre Validate hook is called in order to validate if the input data are valid, in case of invalid data `error(e)` method will be called. |
+|      | :heavy_check_mark: Success         | The task is ready for execution. The task is change the progress status to `TaskStatus.RUNNING`. |
+|      | :x: Fail                           | An exception must be created or catched than assigned to a variable. The task is change the progress status to `TaskStatus.ERROR`. |
+|  5   | **Execution**                      | Execute hook is called in order to start the task execution. The tasks magic is happen here. |
+|      | :heavy_check_mark: Success         | The output data is assigned to a variable, waiting for post validation.. |
+|      | :x: Fail                           | An exception must be created or catched than assigned to a variable. The task is change the progress status to `TaskStatus.ERROR`. |
+|  6   | **Validate task output**           | Post Validate hook is called in order to validate if the input data are valid, in case of invalid data `error(e)` method will be called. |
+|      | :heavy_check_mark: Success         | The task is change the progress status to `TaskStatus.COMPLETED`. |
 | | :x: Fail | An exception must be created or catched than assigned to a variable. 
 
 #### 4.1.6  Functional Requirements
@@ -369,20 +440,20 @@ Complete or Errors triggers must trigger the next tasks.
 The flow ends when no more tasks to execute. When the last triggered task has been completed, the flow will be reported as successful or failure.
 
 #### 4.2.5   Stimulus/Response Sequences
-| | Stimulus | Response |
-|:-:|:---------|:---------|
-| 1 | **Parsing configuration** | The first action of the flow is to load the YAML configuration file. |
-| | :heavy_check_mark: Success | The flow can contiune. |
-| | :x: Fail | Throws an Exception, the `Deamon` will catch the exception and report it. |
-| 2 | **The flow ready for entry point execution** | The flow loaded and validate the configuration file. Now the first task sent to `Executor`. |
-| | :heavy_check_mark: Success | The executed task complete trigger tasks is sent to `Executer` |
-| | :x: Fail | The executed task error trigger tasks is sent to `Executer`. If no triggers and flow throw Exception. |
-| 3 | **Task execution completed** | Task that sent to execution is retuned successfully |
-| _Triggers_ | With dependencies | The task has on complete triggers buy some of the triggered tasks have dependencies on tasks that still executing. In this case we will wait untill all dependencies will be completed. |
-| _Triggers_ | Without dependencies | The tasks sent to the `Executer`. |
-| _Triggers_ | Mixed | Only the tasks that has all the dependencies or tasks without dependencies are sent to the `Executer`. |
-| ~~_Triggers_~~ |  | No new tasks is sent to the `Executer`. No action is taken in case other tasks will trigger new tasks. |
-| 4 | **No tasks left for execution** | The flow is completed, reports back to the `Deamon` as completed task. |
+|                | Stimulus                                     | Response                                                     |
+| :------------: | :------------------------------------------- | :----------------------------------------------------------- |
+|       1        | **Parsing configuration**                    | The first action of the flow is to load the YAML configuration file. |
+|                | :heavy_check_mark: Success                   | The flow can contiune.                                       |
+|                | :x: Fail                                     | Throws an Exception, the `Deamon` will catch the exception and report it. |
+|       2        | **The flow ready for entry point execution** | The flow loaded and validate the configuration file. Now the first task sent to `Executor`. |
+|                | :heavy_check_mark: Success                   | The executed task complete trigger tasks is sent to `Executer` |
+|                | :x: Fail                                     | The executed task error trigger tasks is sent to `Executer`. If no triggers and flow throw Exception. |
+|       3        | **Task execution completed**                 | Task that sent to execution is retuned successfully          |
+|   _Triggers_   | With dependencies                            | The task has on complete triggers buy some of the triggered tasks have dependencies on tasks that still executing. In this case we will wait untill all dependencies will be completed. |
+|   _Triggers_   | Without dependencies                         | The tasks sent to the `Executer`.                            |
+|   _Triggers_   | Mixed                                        | Only the tasks that has all the dependencies or tasks without dependencies are sent to the `Executer`. |
+| ~~_Triggers_~~ |                                              | No new tasks is sent to the `Executer`. No action is taken in case other tasks will trigger new tasks. |
+|       4        | **No tasks left for execution**              | The flow is completed, reports back to the `Deamon` as completed task. |
 
 #### 4.2.6  Functional Requirements
 * [FEATURE-1](#FEATURE-1) - Task
@@ -404,15 +475,6 @@ Each Worker run on its own thread. The worker is pulling the queue for a task fo
 #### 4.3.2 Config Options
 The executor is configured via the daemon. Only the options will be covered here. The implementation will be described in the Daemon section.
 
-| Name | Type | Description |
-|:---------|:--|:---------|
-| **ipc.host** | string | IPC listen host, for local binding use 127.0.0.1 (default), private network ip for private network access or 0.0.0.0 for public. |
-| **ipc.port** | int | IPC listen port (default 9000) |
-| **workers.min** | int | Min number of workers (threads, default 1). |
-| **workers.max** | int | Max number of workers (threads, default 1). |
-| **log.dir** | string | Logs directory. |
-| **log.level** | [ErrorLevel](#51-ErrorLevel) | Logger level. |
-
 > Executor YAML config section 
 ```YAML
 ipc:
@@ -426,52 +488,65 @@ workers:
   max: 5
 ```
 
+| Name            | Type                         | Description                                                  |
+| :-------------- | :--------------------------- | :----------------------------------------------------------- |
+| **ipc.host**    | string                       | IPC listen host, for local binding use 127.0.0.1 (default), private network ip for private network access or 0.0.0.0 for public. |
+| **ipc.port**    | int                          | IPC listen port (default 9000)                               |
+| **workers.min** | int                          | Min number of workers (threads, default 1).                  |
+| **workers.max** | int                          | Max number of workers (threads, default 1).                  |
+| **log.dir**     | string                       | Logs directory.                                              |
+| **log.level**   | [ErrorLevel](#51-ErrorLevel) | Logger level.                                                |
+
 #### 4.3.5   Stimulus/Response Sequences
-| | Stimulus | Response |
-|:-:|:---------|:---------|
-| 1 | **Parsing configuration** | The executor parsing the configuration. |
-| | :heavy_check_mark: Success | Continue to initialization |
-| | :x: Fail | Rise [ExecutorConfigException](614-ExecutorConfigException) exception |
-| 2 | **Start workers** | The executor starting worker threads, the number of threads specified in the config |
-| | :heavy_check_mark: Success | Workers waiting for work |
-| | :x: Fail | Rise [ExecutorWorkersException](65-ExecutorWorkersException) exception |
-| 3 | **Start IPC** | The IPC is started and try to bind on provided host and ported gived in config. |
-| | :heavy_check_mark: Success | The IPC is listening for incoming tasks |
-| | :x: Fail | Rise [IPCBindException](641-IPCBindException) exception |
+|      | Stimulus                                | Response                                                     |
+| :--: | :-------------------------------------- | :----------------------------------------------------------- |
+|  1   | **Parsing configuration**               | The executor parsing the configuration.                      |
+|      | :heavy_check_mark: Success              | Continue to initialization                                   |
+|      | :x: Fail                                | Rise [ExecutorConfigException](#614-ExecutorConfigException) exception |
+|  2   | **Start workers**                       | The executor starting worker threads, the number of threads specified in the config |
+|      | :heavy_check_mark: Success              | Workers waiting for work                                     |
+|      | :x: Fail                                | Rise [ExecutorWorkersException](#65-ExecutorWorkersException) exception |
+|  3   | **Start IPC**                           | The IPC is started and try to bind on provided host and ported gived in config. |
+|      | :heavy_check_mark: Success              | The IPC is listening for incoming tasks                      |
+|      | :x: Fail                                | Rise [IPCBindException](#641-IPCBindException) exception     |
+|  4   | **Receive new task**                    | The task is added to the queue. If there are free worker the task will be pull for execution, and if the worker is busy the task will wait until one of the workers will be ready. |
+|  5   | **The worker finish to execute a task** | The tasks output is returned to the executor and send back via IPC to the Daemon. |
+|  6   | **Task execution timeout**              | If the task is execution over the time setted in the task, the worker rise exception [TaskTimeoutException](#631-TaskTimeoutException). |
 
 
 #### 4.3.6  Functional Requirements
 * [FEATURE-4](#44-Daemon) -Daemon
 * [Exceptions](#Exceptions)
-	* [IPCBindException](641-IPCBindException)
-	* [ExecutorWorkersException](65-ExecutorWorkersException)
-	* [ExecutorConfigException](614-ExecutorConfigException)
+	* [IPCBindException](#641-IPCBindException)
+	* [ExecutorWorkersException](#65-ExecutorWorkersException)
+	* [ExecutorConfigException](#614-ExecutorConfigException)
+	* [TaskTimeoutException](#631-TaskTimeoutException)
 * [Enumerations](#Enumerations)
 	* [ErrorLevel](#51-ErrorLevel)
 
-## Enumerations
+## 5. Enumerations
 An enumeration is a set of symbolic names (members) bound to unique, constant values. Within an enumeration, the members can be compared by identity, and the enumeration itself can be iterated over.
 
 ### 5.1 ErrorLevel
-| Name | Value |
-|:--|:--|
-| **OFF** | 0 |
-| **DEBUG** | 1 |
-| **INFO** | 2 |
-| **WARN** | 3 |
-| **ERROR** | 4 |
-| **FATAL** | 5 |
-| **ALL** | 6 |
+| Name      | Value |
+| :-------- | :---- |
+| **OFF**   | 0     |
+| **DEBUG** | 1     |
+| **INFO**  | 2     |
+| **WARN**  | 3     |
+| **ERROR** | 4     |
+| **FATAL** | 5     |
+| **ALL**   | 6     |
 
 ### 5.2 TaskStatus
-| Name | Value | Description |
-|:--|:--|:--|
-| **NOT_STARTED** | 0 | The task not started yet |
-| **RUNNING** | 1 | The task is executing the logic |
-| **COMPLETED** | 2 | The task complete the execution |
-| **ERROR** | 3 | The task is failure to validate the input data or the execution failure |
+| Name            | Value | Description                                                  |
+| :-------------- | :---- | :----------------------------------------------------------- |
+| **NOT_STARTED** | 0     | The task not started yet                                     |
+| **RUNNING**     | 1     | The task is executing the logic                              |
+| **COMPLETED**   | 2     | The task complete the execution                              |
+| **ERROR**       | 3     | The task is failure to validate the input data or the execution failure |
 
-## Exceptions
+## 6. Exceptions
 When an error occurs, or exception as we call it, Python will normally stop and generate an error message. Happy tasks provides and handle set of custom exception.
 
 ### 6.1 ConfigException
