@@ -5,72 +5,75 @@
 * 15/08/2019
 
 # Table of Contents
-1. [1. Introduction](#1.-introduction) 
-	1. [1.1 Purpose ](#1.1-purpose-) 
-	1. [1.2 Product Scope](#1.2-product-scope) 
-	1. [1.3 References](#1.3-references) 
-1. [2. Overall Description](#2.-overall-description) 
-	1. [2.1 Product Perspective](#2.1-product-perspective) 
-	1. [2.2 Product Functions](#2.2-product-functions) 
-		1. [Flow](#flow) 
-		1. [Executer](#executer) 
-	1. [2.3 User Classes and Characteristics](#2.3-user-classes-and-characteristics) 
-	1. [2.4 Operating Environment](#2.4-operating-environment) 
-	1. [2.5 Design and Implementation Constraints](#2.5-design-and-implementation-constraints) 
-	1. [2.6 User Documentation](#2.6-user-documentation) 
-	1. [2.7 Assumptions and Dependencies](#2.7-assumptions-and-dependencies) 
-1. [3. External Interface Requirements](#3.-external-interface-requirements) 
-	1. [3.1 User Interfaces](#3.1-user-interfaces) 
-	1. [3.2 Hardware Interfaces](#3.2-hardware-interfaces) 
-	1. [3.3 Software Interfaces](#3.3-software-interfaces) 
-			1. [Libraries](#libraries) 
-				1. [Multiprocess](#multiprocess) 
-				1. [Tasks](#tasks) 
-	1. [3.4 Communications Interfaces](#3.4-communications-interfaces) 
-				1. [API / Dashboard](#api-/-dashboard) 
-				1. [Tasks](#tasks) 
-1. [4. System Features](#4.-system-features) 
-	1. [4.1 Task](#4.1-task) 
-		1. [4.1.1 Description](#4.1.1-description) 
-		1. [4.1.2 Inputs](#4.1.2-inputs) 
-		1. [4.1.3 Progress Status](#4.1.3-progress-status) 
-		1. [4.1.4 Lifecycle ](#4.1.4-lifecycle-) 
-		1. [4.1.5   Stimulus/Response Sequences](#4.1.5---stimulus/response-sequences) 
-		1. [4.1.6  Functional Requirements](#4.1.6--functional-requirements) 
-	1. [4.2 Flow](#4.2-flow) 
-		1. [4.2.1 Description](#4.2.1-description) 
-		1. [4.2.2 Example](#4.2.2-example) 
-			1. [4.2.2.1 Flow Sequence Diagram](#4.2.2.1-flow-sequence-diagram) 
-			1. [4.2.2.2 Flow Tasks](#4.2.2.2-flow-tasks) 
-			1. [4.2.2.3 Flow Config](#4.2.2.3-flow-config) 
-		1. [4.2.3 Execution](#4.2.3-execution) 
-		1. [4.2.4 Lifecycle](#4.2.4-lifecycle) 
-		1. [4.2.5   Stimulus/Response Sequences](#4.2.5---stimulus/response-sequences) 
-		1. [4.2.6  Functional Requirements](#4.2.6--functional-requirements) 
-	1. [4.3 Executer](#4.3-executer) 
-		1. [4.3.1 Description](#4.3.1-description) 
-			1. [4.3.1.1 Executer Queue](#4.3.1.1-executer-queue) 
-			1. [4.3.1.2 Executer Workers](#4.3.1.2-executer-workers) 
-			1. [4.3.1.3 Executer Sequence Diagram](#4.3.1.3-executer-sequence-diagram) 
-		1. [4.3.2 Config Options](#4.3.2-config-options) 
-		1. [4.3.5   Stimulus/Response Sequences](#4.3.5---stimulus/response-sequences) 
-		1. [4.3.6  Functional Requirements](#4.3.6--functional-requirements) 
-1. [5. Enumerations](#5.-enumerations) 
-	1. [5.1 ErrorLevel](#5.1-errorlevel) 
-	1. [5.2 TaskStatus](#5.2-taskstatus) 
-1. [6. Exceptions](#6.-exceptions) 
-	1. [6.1 ConfigException](#6.1-configexception) 
-		1. [6.1.1 TaskConfigException](#6.1.1-taskconfigexception) 
-		1. [6.1.2 FlowConfigException](#6.1.2-flowconfigexception) 
-		1. [6.1.3 DaemonConfigException](#6.1.3-daemonconfigexception) 
-		1. [6.1.4 ExecutorConfigException](#6.1.4-executorconfigexception) 
-	1. [6.2 TaskValidationException](#6.2-taskvalidationexception) 
-	1. [6.3 TimeoutException](#6.3-timeoutexception) 
-		1. [6.3.1 TaskTimeoutException](#6.3.1-tasktimeoutexception) 
-		1. [6.3.2 FlowTimeoutException](#6.3.2-flowtimeoutexception) 
-	1. [6.4 IPCException](#6.4-ipcexception) 
-		1. [6.4.1 IPCBindException](#6.4.1-ipcbindexception) 
-	1. [6.5 ExecutorWorkersException](#6.5-executorworkersexception) 
+	1. [For Happy Tasks](#for-happy-tasks) 
+	1. [Revision History](#revision-history) 
+1. [1. Introduction](#1-introduction) 
+	1. [1.1 Purpose ](#11-purpose-) 
+	1. [1.2 Product Scope](#12-product-scope) 
+	1. [1.3 References](#13-references) 
+1. [2. Overall Description](#2-overall-description) 
+	1. [2.1 Product Perspective](#21-product-perspective) 
+	1. [2.2 Product Functions](#22-product-functions) 
+		1. [2.2.1 Flow](#221-flow) 
+		1. [2.2.2 Executer](#222-executer) 
+	1. [2.3 User Classes and Characteristics](#23-user-classes-and-characteristics) 
+	1. [2.4 Operating Environment](#24-operating-environment) 
+	1. [2.5 Design and Implementation Constraints](#25-design-and-implementation-constraints) 
+	1. [2.6 User Documentation](#26-user-documentation) 
+	1. [2.7 Assumptions and Dependencies](#27-assumptions-and-dependencies) 
+1. [3. External Interface Requirements](#3-external-interface-requirements) 
+	1. [3.1 User Interfaces](#31-user-interfaces) 
+	1. [3.2 Hardware Interfaces](#32-hardware-interfaces) 
+	1. [3.3 Software Interfaces](#33-software-interfaces) 
+			1. [3.3.1 Libraries](#331-libraries) 
+			1. [3.3.2 Multiprocess](#332-multiprocess) 
+			1. [3.3.3 Tasks](#333-tasks) 
+	1. [3.4 Communications Interfaces](#34-communications-interfaces) 
+		1. [3.4.1 API / Dashboard](#341-api-/-dashboard) 
+		1. [3.4.2 Tasks](#342-tasks) 
+1. [4. System Features](#4-system-features) 
+	1. [4.1 Task](#41-task) 
+		1. [4.1.1 Description](#411-description) 
+		1. [4.1.2 Inputs](#412-inputs) 
+		1. [4.1.3 Progress Status](#413-progress-status) 
+		1. [4.1.4 Lifecycle ](#414-lifecycle-) 
+		1. [4.1.5   Stimulus/Response Sequences](#415---stimulus/response-sequences) 
+		1. [4.1.6  Functional Requirements](#416--functional-requirements) 
+	1. [4.2 Flow](#42-flow) 
+		1. [4.2.1 Description](#421-description) 
+		1. [4.2.2 Example](#422-example) 
+			1. [4.2.2.1 Flow Sequence Diagram](#4221-flow-sequence-diagram) 
+			1. [4.2.2.2 Flow Tasks](#4222-flow-tasks) 
+			1. [4.2.2.3 Flow Config](#4223-flow-config) 
+		1. [4.2.3 Execution](#423-execution) 
+		1. [4.2.4 Lifecycle](#424-lifecycle) 
+		1. [4.2.5   Stimulus/Response Sequences](#425---stimulus/response-sequences) 
+		1. [4.2.6  Functional Requirements](#426--functional-requirements) 
+	1. [4.3 Executer](#43-executer) 
+		1. [4.3.1 Description](#431-description) 
+			1. [4.3.1.1 Executer Queue](#4311-executer-queue) 
+			1. [4.3.1.2 Executer Workers](#4312-executer-workers) 
+			1. [4.3.1.3 Executer Sequence Diagram](#4313-executer-sequence-diagram) 
+		1. [4.3.2 Config Options](#432-config-options) 
+		1. [4.3.5   Stimulus/Response Sequences](#435---stimulus/response-sequences) 
+		1. [4.3.6  Functional Requirements](#436--functional-requirements) 
+1. [5. Enumerations](#5-enumerations) 
+	1. [5.1 ErrorLevel](#51-errorlevel) 
+	1. [5.2 TaskStatus](#52-taskstatus) 
+1. [6. Exceptions](#6-exceptions) 
+	1. [6.1 ConfigException](#61-configexception) 
+		1. [6.1.1 TaskConfigException](#611-taskconfigexception) 
+		1. [6.1.2 FlowConfigException](#612-flowconfigexception) 
+		1. [6.1.3 DaemonConfigException](#613-daemonconfigexception) 
+		1. [6.1.4 ExecutorConfigException](#614-executorconfigexception) 
+	1. [6.2 TaskValidationException](#62-taskvalidationexception) 
+	1. [6.3 TimeoutException](#63-timeoutexception) 
+		1. [6.3.1 TaskTimeoutException](#631-tasktimeoutexception) 
+		1. [6.3.2 FlowTimeoutException](#632-flowtimeoutexception) 
+	1. [6.4 IPCException](#64-ipcexception) 
+		1. [6.4.1 IPCBindException](#641-ipcbindexception) 
+	1. [6.5 ExecutorWorkersException](#65-executorworkersexception) 
+
 
 ### Revision History
 | Name    | Description                     | Revision | Date       |
@@ -106,9 +109,9 @@ TBD
 - **Flow** - The flow is a collection of connected tasks together creating a complete task.
 - **Dashboard** - Web-based dashboard, view, edit, add & remove flows, watch logs & alerts.
 - **API** - HTTP API used by the dashboard or/and by the user by 3rd party software.
-#### Flow
+#### 2.2.1 Flow
 ![Tasks Flow](https://raw.githubusercontent.com/garrylachman/happy-tasks/wiki-files/srs/images/Happy-Tasker-SRS-Flow1.png)
-#### Executer
+#### 2.2.2 Executer
 ![Executer Flow](https://raw.githubusercontent.com/garrylachman/happy-tasks/wiki-files/srs/images/Deamon-Executer-flow.png)
 ### 2.3 User Classes and Characteristics
 | User        | Description                                                  |
@@ -132,7 +135,7 @@ Describe the logical characteristics of each interface between the software prod
 ### 3.2 Hardware Interfaces
 Hardware can be used by developer implementation in a custom task.
 ### 3.3 Software Interfaces
-##### Libraries
+##### 3.3.1 Libraries
 * Python 3.4+
 * [SQLAlchemy](https://www.sqlalchemy.org/) - a Database layer.
   * MySQL Client - [mysqlclient](https://pypi.org/project/mysqlclient/)
@@ -149,18 +152,18 @@ Hardware can be used by developer implementation in a custom task.
 * [object_by_name](https://pypi.org/project/object_by_name/) - Get an object by name or dotted path, import if it necessary
 * [python-interface](https://pypi.org/project/python-interface/) - Python interfaces
 
-###### Multiprocess
+##### 3.3.2 Multiprocess
 The daemon operates in own process and the executor runs on multiple processes. The communication between the processes works on IPC (Inter-Process Communication) based on TCP/IP. The daemon listens on a specific port and the works connect to daemon port and listen for incoming jobs.
 Working in TCP/IP mode opens the opportunity to run the job across multiple servers.
 
-###### Tasks
+##### 3.3.3 Tasks
 Each task exposes methods and properties, please read more in tasks feature.
 
 ### 3.4 Communications Interfaces
-###### API / Dashboard
+#### 3.4.1 API / Dashboard
 The API and the dashboard communicate using the HTTP protocol. The port & the bind-address can be select using a configuration file. For local machine - loop-back can be selected, for the local network - private network address or 0.0.0.0 for the wide world. More restrictions can be applied using servers Firewall like [iptables](https://linux.die.net/man/8/iptables).
 
-###### Tasks
+#### 3.4.2 Tasks
 The tasks can interact with different external interfaces like HTTP Calls, Database servers, Network FS or E-Mail. A custom task can implement any protocol that allowed in the server's firewall.
 
 
